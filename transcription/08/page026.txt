@@ -1,0 +1,62 @@
+
+   lac i exret
+   dac i 8
+1:
+   isz exret
+   jmp i exret
+
+found: 0
+   -2
+   tad found
+   dac exret
+   lac i exret
+   dac exret
+   lac fchrno
+   sza
+   jmp 1f
+   isz execute
+   jmp 2f
+1:
+   sad i exret
+   jmp 1f
+   cma
+   tad i exret
+   spa
+   jmp 2f
+   jmp 3f
+1:
+   lac lchrno
+   cma
+   tad charno
+   spa
+   jmp 3f
+2:
+   lac i exret
+   dac fchrno
+   lac charno
+   dac lchrno
+3:
+   isz exret
+   jmp i exret
+
+matbol: 0
+   lac charno
+   sad d1
+   jmp 1f
+   lac matbol
+   jmp 2f
+1:
+   lac matbol
+   jmp 3f
+
+mateol: 0
+   lacq
+   sad o12
+   jmp 1f
+   lac mateol
+2:
+   tad dm2
+   dac exret
+   lac i exret
+   dac 9
+   jmp i 9

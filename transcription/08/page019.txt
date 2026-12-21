@@ -1,0 +1,62 @@
+
+1:
+   lac otal
+   sad edskbfp
+   skp
+   jmp 2f
+   lac diskin
+   tad d1024
+   jms getdsk
+   lac dskbfp
+   dac otal
+2:
+   lac i 8
+   dac i otal
+   isz otal
+   dzm wrflg
+   isz apt1
+   jmp 1b
+   jmp i addline
+
+getdsk: 0
+   and o776000
+   sad diskin
+   jmp i getdsk
+   dac 2f
+   lac wrflg
+   sza
+   jmp 3f
+   lac diskin
+   dac 1f
+   lac sfo
+   sys seek; 1: 0; 0
+   lac sfo
+   sys write; dskbuf; 1024
+   lac d1
+   dac wrflg
+3:
+   lac 2f
+   dac diskin
+   lac sfi
+   sys seek; 2: 0; 0
+   spa
+   jmp i getdsk
+   lac sfi
+   sys read; dskbuf; 1024
+   jmp i getdsk
+
+betwen: 0
+   dac bett1
+   lac i betwen
+   dac bett2
+   isz betwen
+   lac i bett2
+   cma
+   tad bett1
+   spa
+   jmp 1f
+   lac i betwen
+   dac bett2
+   isz betwen
+   -1
+   tad i bett2

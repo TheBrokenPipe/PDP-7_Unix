@@ -1,0 +1,62 @@
+
+u.dspbuf 005723 r
+u.intflg 005724 r
+u.ulistp 005660 r
+u.pid    005656 r
+u.ofiles 005665 r
+u.swapre 005661 r
+u.mq     005643 r
+u.uid    005655 r
+u.ac     005642 r
+u.limit  005664 r
+u.cdir   005657 r
+u.count  005663 r
+u.base   005662 r
+u.rg     005644 r
+ulist    005572 r
+uniqpid  005524 r
+uquant   005505 r
+userdata 005642 r
+wakeup   003773 r
+wdspo    001462 r
+wppto    001506 r
+wttyo    001364 r
+xx       004667 r
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

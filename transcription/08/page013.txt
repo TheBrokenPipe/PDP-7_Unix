@@ -1,0 +1,62 @@
+
+   lac adrflg
+   sza
+   jmp i setdd
+   lac dot
+   dac addr1
+   dac addr2
+   jmp i setdd
+
+setfl: 0
+   lac adrflg
+   sza
+   jmp i setfl
+   lac zerop
+   tad d1
+   dac addr1
+   -1
+   tad eofp
+   dac addr2
+   jmp i setfl
+
+newline: 0
+   jms getsc; tal
+   sad o12
+   jmp i newline
+   jmp error
+
+addres: 0
+   dzm minflg
+   -1
+   dac addr
+ad1:
+   jms getsc; tal
+ad2:
+   jms betwen; d47; d58
+   skp
+   jmp numb
+   sad o40
+   jmp ad1
+   sad o11
+   jmp ad1
+   sad o55
+   jmp amin
+   sad o56
+   jmp adot
+   sad o53
+   jmp ad1
+   sad o44
+   jmp adol
+   sad o57
+   jmp fsrch
+   sad o77
+   jmp bsrch
+   dac char
+   lac minflg
+   sza
+   jmp error
+   lac addr
+   sma
+   isz addres
+   jmp i addres
+
