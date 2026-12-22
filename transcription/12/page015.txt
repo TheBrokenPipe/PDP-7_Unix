@@ -1,0 +1,62 @@
+
+   jmp i displa
+
+rotx: 0
+   fld; absx
+   sfmp; stheta
+   fst; ftmp1
+   fld; absy
+   sfmp; ctheta
+   fng
+   fad; ftmp1
+   lac aexp
+   cma
+   tad scale
+   cma
+   dac aexp
+   fst; spx
+   jmp i rotx
+
+surf: 0
+   -1
+   tad setx
+   cma
+   dac tsetx
+   lac setx
+   tad o141577
+   dac i clistp
+   -1
+   tad sety
+   cma
+   dac tsety
+   lac sety
+   tad o165777
+   dac clistp i
+   lac narcs
+   dac nt
+   fld; wx
+   fst; twx
+   fld; wy
+   fst; twy
+   fld; v
+   fng
+   fst; v
+2:
+   fld; v
+   sfmp; twy
+   fng
+   fst; ftmp1
+   fld; vv
+   sfmp; twx
+   fad; ftmp1
+   fst; ftmp2
+   fld; v
+   sfmp; twx
+   fst; ftmp1
+   fld; vv
+   sfmp; twy
+   fad; ftmp1
+   fst; twy
+   fad; spy
+   jms inscr
+      jmp 1f

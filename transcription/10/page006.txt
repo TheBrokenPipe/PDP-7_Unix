@@ -1,0 +1,62 @@
+
+      jmp 4f
+   lac ball1+vy
+   spa
+   jmp 2f
+   cma
+   tad d1
+   dac ball1+vy
+2:
+
+" ball/ball collision
+
+   lac 9f+t
+   tad d1
+   sma
+   jmp 4f
+   dac 9f+t+1
+
+2:
+   lac 14 i
+   dac ball2+0
+   lac 14 i
+   dac ball2+1
+   lac 14 i
+   dac ball2+2
+   lac 14 i
+   dac ball2+3
+   lac 14 i
+   dac ball2+4
+   lac ball2+sflg
+   spa
+   jmp 3f
+   lac ball1+x
+   cma
+   tad ball2+x
+   cma
+   lmq
+   gsm
+   dac .+3
+   lacq
+   muls; ..
+   dac 9f+t+3
+   lrss 4
+   sza
+   jmp 3f
+   lac ball1+y
+   cma
+   tad ball2+y
+   cma
+   lmq
+   gsm
+   dac .+3
+   lacq
+   muls; ..
+   tad 9f+t+3
+   lrss 4
+   sza
+   jmp 3f
+   jms ballball
+   jms putball; ball2; 9f+t+1
+3:
+   isz 9f+t+1

@@ -1,0 +1,62 @@
+
+   dac aexp
+   fad; ftmp1
+   fst; ftmp1
+   fld; y
+   fst; oy
+   fld; ftmp1
+   fst; y
+   lac par
+   sad maxj
+   jmp i updshp
+   jms absxy
+   jms shipxy
+   lac par
+   jms absv
+   fld; ox
+   fng
+   fad; x
+   fad; absx
+   fst; ox
+   fld; oy
+   fng
+   fad; y
+   fad; absy
+   fst; oy
+   lac maxj
+   dac par
+   jms absv
+   fld; ox
+   fng
+   fad; absx
+   fst; ox
+   fld; oy
+   fng
+   fad; absy
+   fst; oy
+   lac par
+   jms absxy
+   fld; absx
+   fad; shipx
+   fng
+   fst; x
+   fad; ox
+   fst; ox
+   fld; absy
+   fad; shipy
+   fng
+   fst; y
+fadins:
+   fad; oy
+   fst; oy
+   lac par
+   tad fppar
+   dac 1f
+   lac i 1f
+   tad prsq
+   dac 1f
+   fld; 1:..
+   sqrt
+   fst; rpar
+   jms dspsca
+   lac par

@@ -1,0 +1,62 @@
+
+   spa
+   jmp 3f
+   lac prad
+   tad righttest
+   tad ball1+x
+   sma
+   jmp 3f
+2:
+   isz pockettb
+   jmp pockettb i
+3:
+   -1
+   dac ball1+sflg
+   jmp pockettb i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

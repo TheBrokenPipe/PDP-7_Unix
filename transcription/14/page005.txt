@@ -1,0 +1,62 @@
+
+   tad boardp
+   cma
+   alss 4
+   tad sbufp
+   dac 9f+t
+   lac blinkpar
+   dac 9f+t i
+   lac 8
+   sad 9
+   skp
+   jmp 1b
+   jms getpb
+   sza
+   jmp .-2
+   jms getpb
+   sna
+   jmp .-2
+   sys exit
+t = t+1
+
+mark: 0
+   dac 9f+t
+   lac mark i
+   dac 9f+t i
+   isz mark
+   lac dspflg
+   sna
+   jmp 1f
+   lac blk1
+   dac blk2
+   lac 9f+t
+   cma
+   tad boardp
+   cma
+   alss 4
+   tad sbufp
+   dac blk1
+   jms dsboard
+   jmp mark i
+1:
+   lac 9f+t i
+   sad d1
+   skp
+   jmp mark i
+   lac 9f+t
+   cma
+   tad boardp
+   cma
+   dac 9f+t
+   lrs 4
+   and o3
+   tad o60
+   dac 0f
+   lac 9f+t
+   lrs 2
+   and o3
+   tad o60
+   dac 0f+1
+   lac 9f+t
+   and o3
+   tad o60

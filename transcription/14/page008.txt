@@ -1,0 +1,62 @@
+
+   jms try; jmp prnt
+   dzm 9f+t+1 i
+   dzm 9f+t+2 i
+2:
+   isz 9f+t
+   jmp 1b
+
+" restore
+
+   -5
+   tad 10
+   dac 10
+   dac 9
+   lac 9 i
+   dac try
+   lac 9 i
+   dac 8
+   lac 9 i
+   dac 9f+t
+   lac 9 i
+   dac 9f+t+1
+   lac 9 i
+   dac 9f+t+2
+   isz try
+   jmp try i
+
+prnt:
+   lac 9f+t+1 i
+   sad d1
+   jmp 1f
+   lac 9f+t+1
+   dac 12 i
+   lac 9f+t+2
+   jmp 2f
+1:
+   lac 9f+t+2
+   dac 12 i
+   lac 9f+t+1
+2:
+   dac 12 i
+   dzm 9f+t+1 i
+   dzm 9f+t+2 i
+   -5
+   tad 10
+   dac 10
+   dac 9
+   lac 9 i
+   dac try
+   lac 9 i
+   dac 8
+   lac 9 i
+   dac 9f+t
+   lac 9 i
+   dac 9f+t+1
+   lac 9 i
+   dac 9f+t+2
+   jmp try i
+t = t+5
+
+heur: 0
+   jms addpri

@@ -1,0 +1,62 @@
+
+upda5:
+   fcp; fardst
+   spa
+   jmp 1f
+   lac cplan
+   sna
+   jmp 1f
+   lac dhalt
+   dac grvflg
+   jmp i updacc
+1:
+   dzm grvflg
+   lac fcplan
+   tad accl
+   dac 1f
+   fld; 1:..
+   fdv; dtmp1
+   fcp; maxa
+   spa
+   jmp 2f
+   fst; maxa
+   lac cplan
+   dac maxj
+2:
+   fdv; dpar
+   fst; ftmp1
+   fmp; absx
+   fad; ax
+   fst; ax
+   fld; ftmp1
+   fmp; absy
+   fad; ay
+   fst; ay
+   jmp i updacc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,62 @@
+" nm
+
+   lac 017777 i
+   sad d4
+   skp
+   jmp 1f
+   law n.out
+   dac fname
+   jmp 2f
+1:
+   lac 017777
+   tad d1
+   dac fname
+
+loop:
+   lac 017777 i
+   sad d4
+   jmp done
+   tad dm4
+   dac 017777 i
+   lac fname
+   tad d4
+   dac fname
+2:
+   law 012
+   jms putc
+   sys open; fname: 0; 0
+   sma
+   jmp 1f
+   lac fname
+   dac 2f
+   lac d1
+   sys write; 2: 0; 4
+   lac d1
+   sys write; mes; 2
+   jmp loop
+mes:
+   040077; 012
+
+1:
+   lac d2
+   sys read; buf; 3072
+   cll; idiv; 6
+   lacq
+   dac size
+   law o200000
+   dac c2
+
+print:
+   lac o200000
+   dac c2 i
+   dzm c2name
+   -1
+   tad size
+   cma
+   dac c1
+   law buf
+   dac c3
+   lac o200000
+   dac c2name
+1:
+   lac c3 i

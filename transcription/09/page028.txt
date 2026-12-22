@@ -1,0 +1,62 @@
+
+   jms messg; <n 075; 0
+   lac u.ngames
+   jms number
+   jms messg; 040; <g 075; 0
+   lac u.nguess
+   jms number
+   lac u.nguess
+   jms aver
+   jms messg; 040; <t 075; 0
+   lac u.ntime
+   cll; idiv; 15
+   lacq
+   jms number
+   lac u.ntime
+   cll; idiv; 15
+   lacq
+   jms aver
+   jms newline
+   jmp paver i
+1:
+   jms messg; <no>; 040; <ga>; <me>; <s 012; 0
+   jmp paver i
+
+aver: 0
+   dac 1f
+   lac u.ngames
+   dac 0f
+   jms messg; 050; 0
+   lac 1f
+   cll; idiv; 0: ..
+   dac 1f
+   lacq
+   jms number
+   jms messg; 056; 0
+   lac u.ngames
+   dac 0f
+   lac 1f
+   cll; mul; 100
+   cll; div; 0:..
+   ecla; div; 10
+   dac 1f
+   lacq
+   jms number
+   lac 1f
+   jms number
+   jms messg; 051; 0
+   jmp aver i
+1: .=.+1
+
+messg: 0
+   -1
+   tad messg
+   dac 8
+1:
+   lac 8 i
+   sna
+   jmp 8 i
+   dac 1f
+   lac d1
+   sys write; 1f; 1
+   jmp 1b

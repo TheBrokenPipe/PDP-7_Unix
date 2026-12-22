@@ -1,0 +1,62 @@
+
+putball: 0
+   -1
+   tad putball i
+   dac 8
+   isz putball
+   lac putball i
+   dac 9f+t
+   lac nballp
+   tad 9f+t i
+   cll; mul; bvsize
+   lacq
+   tad listpm1
+   dac 9
+   -bvsize
+   dac 9f+t
+1:
+   lac 8 i
+   dac 9 i
+   isz 9f+t
+   jmp 1b
+   isz putball
+   jmp putball i
+t = t+1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

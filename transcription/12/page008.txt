@@ -1,0 +1,62 @@
+
+2:
+   fst; absy
+   fmp; absy
+   fad; ftmp1
+   fst; dtmp1
+   sqrt
+   fst; dpar
+   lac cplan
+   sad par
+   skp
+   jmp upda5
+   fld; ox
+   fng
+   fad; x
+   fst; ftmp1
+   fmp; y
+   fst; horizv
+   fld; y
+   fng
+   fad; oy
+   fst; ftmp2
+   fmp; x
+   fad; horizv
+   fdv; dpar
+   fst; horizv
+   fld; dpar
+   fcp; rpar
+   sma
+   jmp upda5
+   lac lanflg
+   spa
+   jmp upda5
+   fld; ftmp1
+   fmp; ftmp1
+   fst; ftmp1
+   fld; ftmp2
+   fmp; ftmp2
+   fad; ftmp1
+   fcp; crash
+   spa
+   jmp 1f
+   lac dhalt
+   dac goflg
+   dac crflg
+1:
+   lac dhalt
+   dac lanflg
+   fld; rpar
+   fdv; dpar
+   fst; ftmp1
+   fmp; x
+   fst; x
+   fst; ox
+   fld;  ftmp1
+   fmp; y
+   fst; y
+   fst; oy
+   lac par
+   jms absxy
+   jms shipxy
+   jmp upda2

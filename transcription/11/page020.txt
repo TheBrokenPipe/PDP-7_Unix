@@ -1,0 +1,62 @@
+
+   jmp 3f+1
+   isz wch
+   jmp 1b
+3:
+   lac i 8
+   jms storechar
+   isz wch
+   jmp 3b
+   isz nwd
+   jmp 2b
+
+" adjust routine
+adjust: 0
+   lac nwd
+   sna
+   jmp i adjust
+   law char-1
+   dac 8
+   law tchar-1
+   dac 9
+   dzm ndiv
+   dzm nrem
+   lac ad
+   sna
+   jmp 1f
+   -1
+   tad nwd
+   sna
+   jmp 1f
+   dac 2f
+   lac ll
+   tad ne
+   tad un
+   spa
+   jmp 1f
+   cll; idiv; 2: 0
+   dac nrem
+   lacq
+   dac ndiv
+1:
+   lac i 8
+   sad o40
+   jms fill
+   dac i 9
+   isz nc
+   jmp 1b
+   lac o12
+   dac i 9
+   law tchar-1
+   dac 8
+2:
+   lac i 8
+   sad o12
+   jmp 2f
+   jms storechar
+   jmp 2b
+2:
+   jms break
+   jmp i adjust
+
+fill: 0

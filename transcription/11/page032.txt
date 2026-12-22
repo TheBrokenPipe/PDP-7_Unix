@@ -1,0 +1,62 @@
+
+2:
+   lac i 9
+   dac i 8
+   isz t1
+   jmp 2b
+   lac bootp
+   dac 9
+   -6
+   dac t1
+2:
+   lac i 9
+   dac i 8
+   isz t1
+   jmp 2b
+   lac d2
+   lmq
+   lac zerop
+   dac 8
+   jmp clear+1
+
+boot:
+   sys read; 4096; ..
+   lacq
+   sys close
+   jmp 4096
+
+getcom: 0
+   law args-1
+   dac 10
+   dzm in
+   dzm out
+   dzm narg
+   dzm lnkflg
+
+   jms get
+nparm:
+   sad gr
+   jmp cgr
+   sad ls
+   jmp cls
+   sad amper
+   jmp endcom
+   sad semic
+   jmp endcom
+   sad newln
+   jmp endcom
+   sad space
+   jmp nparm-1
+   lmq
+   lac narg
+   tad d4
+   dac narg
+   lacq
+   jms getparm
+   jmp nparm
+
+endcom:
+   dac delim
+   jmp getcom i
+
+cls:

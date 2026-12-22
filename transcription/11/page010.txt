@@ -1,0 +1,62 @@
+
+   dac 3f
+   law ibuf-1
+   dac 15
+2:
+   dzm i 15
+   isz 3f
+   jmp 2b
+   lac input
+   sys read; ibuf; 64
+   sna
+   jms nextfile
+   lac ibufp
+   dac ital
+1:
+   jms getsc; ital
+   sza
+   jmp i getchar
+   jmp getchar+1
+3: 0
+
+putchar: 0
+   jms putsc; otal
+   lac otal
+   sad eobufp
+   skp
+   jmp i putchar
+   lac output
+   sys write; obuf; 64
+   lac obufp
+   dac otal
+   jmp i putchar
+
+laci: 0
+   dac 1f
+   lac i 1f
+   jmp i laci
+1: 0
+
+nextfile: 0
+   lac i 017777
+   sad d4
+   jmp i readline
+   tad dm4
+   dac i 017777
+   lac fname
+   tad d4
+   dac fname
+   lac input
+   sys close
+   sys open; fname: 0; 0
+   sma
+   jmp 1f
+   lac fname
+   dac 2f
+   lac d1
+   sys write; 2: 0; 4
+   lac d1
+   sys write; 2f; 2
+   sys exit
+2: 040077;012
+1:

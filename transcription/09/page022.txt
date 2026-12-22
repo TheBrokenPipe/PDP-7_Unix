@@ -1,0 +1,62 @@
+" moo
+
+   jmp 1f
+reset:
+   jms messg; <es>;<et>;012;0
+1:
+   jms messg; <wr>; <u 077; 040; 0
+   sys open; moostat; 0
+   spa
+   sys exit
+   dac fi
+   sys open; moostat; 1
+   spa
+   sys exit
+   dac fo
+   jms readline
+   dzm user
+   skp
+1:
+   isz user
+   jms getentry
+      jmp noentry
+   lac name
+   sad u.name
+   skp
+   jmp 1b
+   lac name+1
+   sad u.name+1
+   skp
+   jmp 1b
+   lac name+2
+   sad u.name+2
+   skp
+   jmp 1b
+   lac name+3
+   sad u.name+3
+   skp
+   jmp 1b
+
+gloop:
+   jms messg; <re>; <ad>; <y 077; 040; 0
+   law rqname-1
+   dac 8
+   law rqhand-1
+   dac 9
+   -nrq
+   dac 2f
+   jms readch
+1:
+   sad 8 i
+   jmp 9 i
+   isz 9
+   isz 2f
+   jmp 1b
+   jms messg; 077012; 0
+   jmp gloop
+2: 0
+
+noentry:
+   jms messg; <na>; <me>; 040; <no>; <t 040; <fo>
+      <un>; <d 073; 040; <en>; <te>; <r 077; 040; 0
+   jms readch

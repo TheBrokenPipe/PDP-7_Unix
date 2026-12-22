@@ -1,0 +1,62 @@
+
+   jmp 2b
+4:
+
+   jms putball; ball1; 9f+t
+   isz 9f+t
+   jmp 1b
+
+   lac o400000
+   dac 15 i
+   jmp loop
+t = t+3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

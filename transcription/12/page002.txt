@@ -1,0 +1,62 @@
+
+   sys capt
+   jmp loop
+
+loop:
+   law dspl-1
+   dac clistp
+   jms contrl
+   lac par
+   jms absxy
+   jms shipxy
+   lac goflg
+   spa
+   jmp loop3
+   fld; fpzero
+   fst; ax
+   fst; ay
+   fst; maxa
+   lac nplan
+   skp
+loop1:
+   lac cplan
+   tad dm1
+   spa
+   jmp loop2
+   dac cplan
+   tad fppar
+   dac fcplan
+   lac i fcplan
+   dac fcplan
+   jms updacc
+   jms displa
+   lac cplan
+   sza
+   jms updpln
+   lac cplan
+   and o7
+   sad o7
+   jms contrl
+   jmp loop1
+
+loop2:
+   lac lanflg
+   sma
+   jms updshp
+loop3:
+   fld; horizv
+   lac scale
+   cma
+   tad vscale
+   tad aexp
+   dac aexp
+   jms inscr
+      jmp loop4
+   tad o141577
+   dac i clistp
+   lac o164372
+   dac clistp i
+   cla
+   jms dsplanet
+loop4:
+   sys time "put delay here.....

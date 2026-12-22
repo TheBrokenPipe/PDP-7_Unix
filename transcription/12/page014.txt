@@ -1,0 +1,62 @@
+   " space travel 4
+
+displa: 0
+   lac locpar
+   sad cplan
+   skp
+   jmp 2f
+   lac locflg
+   sma
+   jmp 1f
+   fld; cphi
+   fmp; absy
+   fst; ftmp1
+   fld; sphi
+   fmp; absx
+   fad; ftmp1
+   fdv; dpar
+   fst; stheta
+   fld; sphi
+   fmp; absy
+   fng
+   fst; ftmp1
+   fld; cphi
+   fmp; absx
+   fad; ftmp1
+   fdv; dpar
+   fst; ctheta
+   jmp 2f
+1:
+   fld; sphi
+   fst; stheta
+   fld; cphi
+   fst; ctheta
+2:
+   fld; absx
+   sfmp; ctheta
+   fst; ftmp1
+   fld; absy
+   sfmp; stheta
+   fad; ftmp1
+   lac aexp
+   cma
+   tad scale
+   cma
+   dac aexp
+   fst; spy
+   dzm inflg
+   jms inscr
+      jmp 1f
+   tad o145777
+   dac clistp i
+   jms rotx
+   lac dhalt
+   dac inflg
+   jms inscr
+      jmp 1f
+   tad o161577
+   dac i clistp
+   lac cplan
+   jms dsplanet
+1:
+   jms drcirc

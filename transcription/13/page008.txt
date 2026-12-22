@@ -1,0 +1,62 @@
+
+bundlep:0
+  lac fflag
+  sza
+  jmp 2f   "no results on failure
+  jms nframe0
+  dac 9f+t
+  cma
+  tad nframe
+  cma
+  dac 9f+t+1
+  sma
+  jmp 2f
+  sad m1
+  jmp 3f   "only one result, no bundling necessary
+  lac 9f+t
+  tad m1
+  dac 8
+
+1:lac 8 i
+  jms kput
+  isz  9f+t+1
+  jmp 1b
+  lac k   "make up result pointer
+  add l.gk
+  jmp bundlep i
+
+2:cla
+  jmp bundlep i
+3:lac 9f+t i
+  jmp bundlep i
+t=t+1   "where to find results
+t=t+1   "negative of result count
+
+"     the main interpreter loop
+" locate original value of nframe for present stack level.
+nframe0:0
+  jms s1get; add d.ii
+  dac junk
+  lac junk i
+  dac junk
+  lac junk i
+  and opmask
+  sad l.rw
+  jmp 1f
+  lac refrsz
+  jmp 2f
+1:lac junk i
+  and o17777
+2:add frame
+  jmp nframe0 i
+
+halt:0
+  lac 1f
+  jms obuild
+  lac halt
+  jms putoct
+  lac onenl
+  jms obuild
+  xct rstack+1
+1:.+1;012077;end
+

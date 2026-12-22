@@ -1,0 +1,62 @@
+
+
+move: 0
+   lac dspflg
+   sza
+   jmp dspmove
+   jms messg; m>;o>;v>;e>;0
+   dzm 9f+t
+1:
+   jms getc
+   sad o12
+   jmp 1f
+   tad om60
+   spa
+   jmp move+1
+   dac 9f+t+1
+   and o3
+   sad 9f+t+1
+   skp
+   jmp move+1
+   lac 9f+t
+   alss 2
+   xor 9f+t+1
+   dac 9f+t
+   jmp 1b
+1:
+   lac 9f+t
+   spa
+   jmp move+1
+   and o77
+   sad 9f+t
+   skp
+   jmp move+1
+   tad boardp
+   dac 9f+t
+   lac 9f+t i
+   sza
+   jmp move+1
+   lac 9f+t
+   jms mark; 512
+   jmp move i
+
+dspmove:
+   jms getpb
+   sza
+   jmp pbhit
+   lac lpadr i
+   sna
+   jmp dspmove
+
+lphit:
+   lmq
+   lac blink
+   sna
+   jmp 1f
+   cma
+   tad boardp
+   cma
+   alss 4
+   tad sbufp
+   dac 9f+t
+   lac noblink

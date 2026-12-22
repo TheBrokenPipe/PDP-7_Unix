@@ -1,0 +1,62 @@
+" psych
+
+   lac d1
+   sys close
+   lac d13 "pushbuttons
+   sys sysloc
+   dac .pbp
+   tad d1
+   dac .pbp1
+restart:
+   fld; arg1
+   fst; g
+   fld; arg2
+   fst; fact
+   fld; fp01
+   fst; d
+   jms capture
+   -100
+   dac j
+   fld; fp0
+   fst; z
+   fst; oldx
+   fst; oldy
+   lac o400000
+   dac i 11
+   dac i 11
+   lac setx
+   dac i 10
+   lac sety
+   dac i 10
+
+loop:
+   sys time
+   fld; z
+   fad; fm110
+   fdv; radians
+   fst; b
+   fld; z
+   fad; g
+   fst; z
+   fld; g
+   fng
+   fmp; fact
+   fst; g
+   fld; fp1
+   fdv; fact
+   fst; fact
+   fld; b
+   fad; fpid2
+   sin
+   fmp; d
+   fmp; fp500
+   fst; xx
+   jms in
+   jmp done
+   fld; b
+   sin
+   fmp; d
+   fmp; fp500
+   fst; yy
+   jms in
+   jmp done

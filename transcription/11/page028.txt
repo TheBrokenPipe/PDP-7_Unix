@@ -1,0 +1,62 @@
+
+      lac d1
+      sys write; m6; m6s
+      dzm blcnt
+      dzm nxfblk i
+      dzm nfblks i
+
+      lac d709
+      dac t1
+1:
+      isz t1
+      lac t1
+      sad d6400
+      jmp part3
+      lrss 4
+      tad usetabp
+      dac t2
+      cla
+      llss 4
+      tad alsscom
+      dac 2f
+      lac d1
+2: alss 0
+      dac bit
+      lac i t2
+      and bit
+      sza
+      jmp 1b
+      lac t1
+      jms free i
+      isz blcnt
+      jmp 1b
+
+part3:
+      lac blcnt
+      jms print
+      lac d1
+      sys write; m7; m7s
+      sys exit
+
+d1: 1
+d2: 2
+d4: 4
+d5: 5
+d6: 6
+d7: 7
+d8: 8
+d10: 10
+d15: 15
+o60: 060
+o400000: 0400000
+o400001: 0400001
+o40: 040
+o200000: 0200000
+alsscom: alss 0
+d709: 709
+d6400: 6400
+
+m3:
+      040;<fi>;<le>;<s 012
+   m3s = .-m3
+m4:

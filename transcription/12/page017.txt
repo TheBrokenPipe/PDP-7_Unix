@@ -1,0 +1,62 @@
+
+   cma
+   dac dpar
+   fad; dpar
+   sfdv; dpar
+   fst; dtmp2
+   sfmp; spy
+   fst; wy
+   jms inscr
+      jmp i drcirc
+   dac sety
+   lac inflg
+   sma
+   jms rotx
+   fld; dtmp2
+   sfmp; spx
+   fst; wx
+   jms inscr
+      jmp i drcirc
+   dac setx
+   fld; spy
+   fng
+   fad; wy
+   fst; wy
+   fld; spx
+   fng
+   fad; wx
+   fst; wx
+   fld; dtmp1
+   sfmp; pid10
+   fcp; f400
+   spa
+   jmp 1f
+   lac d400
+   dac narcs
+   jmp 2f
+1:
+   fix
+   tad dm20
+   spa
+   cla
+   tad d20
+   dac narcs
+   flt
+2:
+   fst; dtmp1
+   -1
+   tad narcs
+   cma
+   dac narcs
+   fld; f2pi
+   sfdv; dtmp1
+   fst; v
+   sfmp; v
+   -1
+   tad aexp
+   dac aexp
+   fng
+   fad; fpone
+   fst; vv
+   lac o40004
+   dac i clistp

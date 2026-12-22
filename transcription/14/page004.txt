@@ -1,0 +1,62 @@
+
+   dac 9
+   cla
+   xct 9 i
+   sza cla
+   jmp .-2
+   -1
+   tad 9
+   dac 9
+   lac 9 i
+   dac 9f+t+1
+2:
+   isz 9f+t
+   jmp 1b
+   lac 9f+t+2
+   sza
+   jmp 1f
+   lac 9f+t+1
+   sna
+   jmp 1f
+   jms mark; 1
+   jmp must i
+1:
+   isz must
+   jmp must i
+t = t+3
+
+done:
+   lac dspflg
+   sza
+   jmp 1f
+   jms messg; e>;x>;i>;t>;0
+   sys exit
+1:
+   law sbuf-1
+   dac blk1
+   dac blk2
+   jms dsboard
+   law line-1
+   dac 8
+   -76
+   dac 9f+t
+1:
+   cla
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   sad o4
+   jmp 1f
+   sad o4000
+   jmp 1f
+   isz 9f+t
+   jmp 1b
+   sys exit
+1:
+   -4
+   tad 8
+   dac 9
+1:
+   lac 9 i
+   cma

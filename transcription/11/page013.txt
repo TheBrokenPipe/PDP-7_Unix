@@ -1,0 +1,62 @@
+
+   jms break
+   -1
+   dac fi
+   jmp i control
+
+casein:
+   jms number; in
+   cma
+   tad d1
+   sma
+   cla
+   dac in
+   dac un
+   jmp i control
+
+caseli:
+   jms number; d0
+   cma
+   tad d1
+   sma
+   jmp i control
+   dac 2f
+1:
+   jms readline
+   jmp i control
+   jms text
+   isz 2f
+   jmp 1b
+   jmp i control
+2: 0
+
+casell:
+   jms number; ll
+   spa
+   cla
+   dac ll
+   jmp i control
+
+casels:
+   jms number; d0
+   sza; spa
+   lac d1
+   dac ls
+   jmp i control
+
+casena:
+   jms break
+   dzm ad
+   jmp i control
+
+casene:
+   jms number; d0
+   spa
+   cla
+   dac c
+   jms need; c
+   jmp i control
+
+casenf:
+   jms break
+   dzm fi

@@ -1,0 +1,62 @@
+
+   dac g2
+   jms cnum
+   dac g3
+   jms cnum
+   dac g4
+   jms readch
+   sad o12
+   jmp readguess i
+   jmp readguess+1
+
+cnum: 0
+   jms readch
+   tad om60
+   spa
+   jmp readguess+1
+   dac 1f
+   tad dm10
+   sma
+   jmp readguess+1
+   lac 1f
+   jmp cnum i
+1: 0
+
+readch: 0
+   cla
+   sys read; 1f; 1
+   lac 1f
+   lrss 9
+   jmp readch i
+1: 0
+
+readline: 0
+   -1
+   dac r1f
+   jms read2
+   dac name
+   jms read2
+   dac name+1
+   jms read2
+   dac name+2
+   jms read2
+   dac name+3
+   jmp readline i
+
+read2: 0
+   jms read1
+   alss 9
+   dac 1f
+   jms read1
+   xor 1f
+   jmp read2 i
+1: 0
+
+read1: 0
+   lac r1f
+   sna
+   jmp 1f
+   jms readch
+   sad o12
+   skp
+   jmp read1 i

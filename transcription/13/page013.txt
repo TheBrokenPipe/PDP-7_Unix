@@ -1,0 +1,62 @@
+
+  dac env
+  jmp ginterp
+
+gegc:
+  jms advance; jmp ggoon
+  jms aget
+  dac ii
+  jmp ginterp
+
+bug:0
+  dac 1f+2
+  lac onenl
+  jms obuild
+  lac ii
+  jms putoct
+  lac ii i
+  lrs 14
+  and o17
+  add 1f+2
+  dac 1f+2
+  lac 1f+2 i
+  dac 1f+2
+  lac 1f
+  jms obuild
+  lac ii i
+  jms putoct
+  las
+  and d4
+  sza
+  jms halt
+  jmp bug i
+
+1:0400000 .+1; 040; 0; 040777
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

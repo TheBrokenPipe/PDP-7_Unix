@@ -1,0 +1,62 @@
+   " space travel 3
+
+updshp: 0
+   lac forflg
+   spa
+   jmp .+4
+   lac bacflg
+   sma
+   jmp 3f
+   fld; ascale
+   lac  forflg
+   sma
+   jmp 1f
+   lac bacflg
+   sma
+   jmp 1f+1
+   fld; fpzero
+   jmp 2f
+1:
+   fng
+   lac scale
+   tad aexp
+   dac aexp
+   lac forflg
+   sma
+   jmp .+3
+2:
+   lac accflg
+   sma
+   jmp .+3
+   fad; maxa
+   fng
+   fst; ftmp1
+   fmp; ctheta
+   fad; ax
+   fst; ax
+   fld; ftmp1
+   fmp; stheta
+   fad; ay
+   fst; ay
+3:
+   fld; ox
+   fng
+   fad; ax
+   fst; ftmp1
+   fld; x
+   lac aexp
+   tad d1
+   dac aexp
+   fad; ftmp1
+   fst; ftmp1
+   fld; x
+   fst; ox
+   fld; ftmp1
+   fst; x
+   fld; oy
+   fng
+   fad; ay
+   fst; ftmp1
+   fld; y
+   lac aexp
+   tad d1

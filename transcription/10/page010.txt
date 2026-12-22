@@ -1,0 +1,62 @@
+
+   lac vt1
+   gsm
+   dac .+3
+   lac sin
+   muls; ..; llss 3
+   tad 9f+t
+   cma
+   dac ball1+vx
+
+   lac vp2
+   gsm
+   dac .+3
+   lac sin
+   muls; ..; llss 3
+   dac 9f+t
+   lac vt1
+   gsm
+   dac .+3
+   lac cos
+   muls; ..; llss 3
+   tad 9f+t
+   dac ball1+vy
+
+   lac vp1
+   gsm
+   dac .+3
+   lac cos
+   muls; ..; llss 3
+   cma
+   dac 9f+t
+   lac vt2
+   gsm
+   dac .+3
+   lac sin
+   muls; ..; llss 3
+   tad 9f+t
+   cma
+   dac ball2+vx
+
+   lac vp1
+   gsm
+   dac .+3
+   lac sin
+   muls; ..; llss 3
+   dac 9f+t
+   lac vt2
+   gsm
+   dac .+3
+   lac cos
+   muls; ..; llss 3
+   tad 9f+t
+   dac ball2+vy
+
+   jmp ballball i
+t = t+1
+
+dump: 0
+   lac o17
+   sys creat; dmpname
+   spa
+   sys save

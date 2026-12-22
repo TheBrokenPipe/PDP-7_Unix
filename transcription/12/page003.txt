@@ -1,0 +1,62 @@
+
+   dzm dispcl
+   lac crflg
+   sma
+   jmp 1f
+   lac o20714 "cl
+   dac dispcl
+   jmp 2f
+1:
+   lac lanflg
+   sma
+   jmp 2f
+   lac o114 "l
+   dac dispcl
+2:
+   lac dhalt
+   dac i clistp
+   jmp loop " check 2-display question
+
+contrl: 0
+   lac i .pbson
+   xor .pbsint
+   and .pbson i
+   sna
+   jmp noneon
+   lmq
+   spa ral
+   sys exit
+   sma
+   jmp 1f
+   dzm goflg
+   dzm crflg
+1:
+   lacq
+   als 6
+   sma ral
+   jmp 1f
+   spa
+   jmp noneon
+   isz scale
+   nop
+   jms dspsca "uprange
+   jmp noneon
+1:
+   sma
+   jmp noneon
+   -1
+   tad scale
+   dac scale
+   jms dspsca "downrange
+noneon:
+   dzm forflg
+   dzm bacflg
+   lac i .pbson
+   dac .pbsint
+   als 2
+   sma
+   jmp 1f
+   lac dhalt
+   dac forflg
+   lac goflg
+   sma

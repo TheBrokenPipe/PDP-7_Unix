@@ -1,0 +1,62 @@
+
+   jmp 1f
+   szl
+   jmp 3f
+   jms rotate; mfsin; fcos
+   jmp 3f
+1:
+   snl
+   jmp 3f
+   jms rotate; fsin; fcos
+3:
+
+" strike
+
+   lac .pb i
+   rtl; ral
+   sma ral
+   jmp 1f
+
+   lac qcos
+   dac ball1+vx
+   lac qsin
+   dac ball1+vy
+   jmp stickcont i
+
+1: sma
+   jmp stickcont i
+   lac qcos
+   lrss 1
+   dac ball1+vx
+   lac qsin
+   lrss 1
+   dac ball1+vy
+   jmp stickcont i
+
+rotate: 0
+   lac rotate i
+   dac 9f+t+1
+   lac 9f+t+1 i
+   dac 9f+t
+   isz rotate
+   lac rotate i
+   dac 9f+t+1
+   lac 9f+t+1 i
+   dac 9f+t+1
+   isz rotate
+
+   lac qsin
+   gsm
+   dac .+3
+   lac 9f+t+1
+   muls; ..; llss 2
+   dac 9f+t+2
+   lac qcos
+   gsm
+   dac .+3
+   lac 9f+t
+   muls; ..; llss 2
+   tad 9f+t+2
+   dac 9f+t+3
+
+   lac qsin

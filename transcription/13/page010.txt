@@ -1,0 +1,62 @@
+
+  dac fflag
+
+reno:
+goon:
+  lac ii i
+  isz ii
+  and exitmask
+  sza
+ jmp retreat
+  jmp rinterp
+
+
+rerw:
+  jms aget
+  add frame
+  dac nframe
+  jmp goon
+
+rerc:
+  jms advance; jmp goon
+  jms aget
+  dac ii
+  jmp rinterp
+
+
+gegf:
+rerf:
+  jms aget
+  add ljmp
+  dac .+1
+  jmp
+
+rerx:
+  lac j
+  dac jsav
+  jms aget
+1:dac 9f+t
+  jms lchar
+  sad o777
+  jmp goon
+  dac 9f+t+1
+  jms getj
+sad 9f+t+1
+  jmp 2f
+  jmp backup
+2:lac 9f+t
+  add o400000
+  jmp 1b
+t=t+1   "address of next comparison char
+t=t+1   "character itself
+
+aget:0
+  lac ii i
+  and o17777
+  jmp aget i
+
+regc:
+  lac ii i
+  and o757777
+  xor exitmask
+  dac nframe i

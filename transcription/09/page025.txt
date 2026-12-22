@@ -1,0 +1,62 @@
+
+   lac u.nguess
+   tad nguess
+   dac u.nguess
+   isz u.ngames
+   jms putentry
+   jms messg; 012; <g 075; 0
+   lac nguess
+   jms number
+   jms messg; 040; <t 075; 0
+   lac stime
+   cll; idiv; 15
+   lacq
+   jms number
+   jms newline
+   jmp gloop
+
+random: 0
+   sys time
+   lacq
+   tad rand
+   cll; mul; 78125
+   lacq
+   dac rand
+   cll; idiv; 10
+   jmp random i
+
+newline: 0
+   jms messg; 012; 0
+   jmp newline i
+
+number: 0
+   lmq
+   law 2f+1
+   dac 3f
+   lacq
+1:
+   cll; idiv; 10
+   tad o60
+   dac 3f i
+   isz 3f
+   lacq
+   sza
+   jmp 1b
+1:
+   -1
+   tad 3f
+   dac 3f
+   lac 3f i
+   sna
+   jmp number i
+   dac .+2
+   jms messg; ..; 0
+   jmp 1b
+2: 0; .=.+10
+3: .=.+1
+
+readguess: 0
+   jms messg; 077040; 0
+   jms cnum
+   dac g1
+   jms cnum

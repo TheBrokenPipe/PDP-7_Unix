@@ -1,0 +1,62 @@
+
+   tad tsety
+   dac dely
+   cma
+   tad d1
+   tad tsety
+   dac tsety
+   fld; ftmp2
+   fst; twx
+   fad; spx
+   jms inscr
+      jmp 1f
+   tad tsetx
+   dac delx
+   cma
+   tad d1
+   tad tsetx
+   dac tsetx
+   lac delx
+   sma
+   jmp .+3
+   cma
+   tad o41
+   alss 6
+   dac delx
+   lac dely
+   sma
+   jmp .+3
+   cma
+   tad o41
+   tad delx
+   tad o220000
+   dac i clistp
+   isz nt
+   jmp 2b
+   jmp i surf
+1:
+   isz surf
+   jmp i surf
+
+drcirc: 0
+   lac grvflg
+   spa
+   jmp i drcirc
+   lac fcplan
+   tad prsq
+   dac .+2
+   fld; ..
+   sqrt
+   lac aexp
+   cma
+   tad scale
+   cma
+   dac aexp
+   fst; dtmp1
+   fcp; thrs
+   spa
+   jmp i drcirc
+   fng
+   lac dpar
+   cma
+   tad scale

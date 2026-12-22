@@ -1,0 +1,62 @@
+
+   lac o53 "+
+   dac dssca
+   lac scale
+2:
+   cll; idiv; 10
+   tad o60
+   dac dssca+2
+   lacq
+   tad o60
+   dac dssca+1
+   jmp i dspsca
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

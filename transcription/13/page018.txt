@@ -1,0 +1,62 @@
+
+  cla
+  llss 4
+  add l.llss
+ dac 1f
+  lac junk i
+1:llss
+  spa
+2:isz class
+  lac junk1
+  jmp class i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

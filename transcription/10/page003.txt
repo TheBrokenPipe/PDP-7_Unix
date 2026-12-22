@@ -1,0 +1,62 @@
+" p1
+
+t = 0
+   las
+   dac .sw
+   law 13
+   sys sysloc
+   dac .pb
+   jms ballinit
+   lac nballp
+   cll; mul; bvsize
+   lacq
+   tad listpm1
+   dac 15
+   tad d1
+   sys capt
+   law outline-1
+   dac 8
+   -noutline
+   dac 9f+t
+1:
+   lac 8 i
+   dac 15 i
+   isz 9f+t
+   jmp 1b
+   lac 15
+   dac displist
+   lac o400000
+   dac 15 i
+   jms dump
+
+loop:
+
+" dump/restore
+
+   lac waitup
+   sza
+   jmp 2f
+   lac .pb i
+   als 5; ral
+   snl
+   jmp 1f
+   jms dump
+   jmp 3f
+1:
+   sma
+   jmp 3f
+   jms restore
+   jmp 3f
+2:
+   lac .pb i
+   als 5; ral
+   szl
+   jmp 3f
+   spa
+   jmp 3f
+   dzm waitup
+3:
+   sys time
+   lacq
+   sad stime
+   jmp loop

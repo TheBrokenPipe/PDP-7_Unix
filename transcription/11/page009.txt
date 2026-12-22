@@ -1,0 +1,62 @@
+" roff
+
+   lac i 017777
+   sad d4
+   sys exit
+   lac 017777
+   tad d1
+   dac fname
+   jms nextfile
+   lac obufp
+   dac otal
+
+" main i/o loop
+1:
+   jms readline
+   jmp 3f
+   lac rawchar
+   sad cc
+   jmp 2f
+   jms text
+   jmp 1b
+2:
+   jms control
+   jmp 1b
+3:
+   jms break
+   jms eject
+   lac otal
+   sma
+   jmp 1f
+   cla
+   jms putsc; otal
+1:
+   -1
+   tad obufp
+   cma
+   tad otal
+   dac 1f
+   lac output
+   sys write; obuf; 1: 0
+   sys exit
+
+" read line routine
+readline: 0
+   law rawchar-1
+   dac 8
+1:
+   jms getchar
+   dac i 8
+   sad o12
+   skp
+   jmp 1b
+   isz readline
+   jmp i readline
+
+" read character routine
+getchar: 0
+   lac ital
+   sad eibufp
+   skp
+   jmp 1f
+   -64

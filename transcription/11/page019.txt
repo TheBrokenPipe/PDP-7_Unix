@@ -1,0 +1,62 @@
+
+   cll; mul; 1: 0
+   lacq
+   tad nl
+   cma
+   tad bl
+   spa
+   jms eject
+   isz need
+   jmp i need
+
+" text line routine
+text: 0
+   -1
+   tad ul
+   sma
+   jms undline
+   -1
+   tad ce
+   sma
+   jms center
+   law rawchar-1
+   dac 11
+   lac rawchar
+   sad o12
+   jmp 1f-1
+   sad o40
+   jmp 1f-1
+   lac fi
+   sza
+   jmp 2f
+   skp
+   jms break
+1:
+   lac i 11
+   sad o12
+   jmp 1f
+   jms storechar
+   jmp 1b
+1:
+   lac nc
+   sna
+   jms nline
+   jms break
+   jmp i text
+2:
+   jms getword; jmp i text
+   lac wne
+   tad ne
+   tad un
+   tad ll
+   spa
+   jms adjust
+   law word-1
+   dac 8
+   lac nwd
+   sza
+   jmp 3f
+1:
+   lac i 8
+   sad o40
+   skp

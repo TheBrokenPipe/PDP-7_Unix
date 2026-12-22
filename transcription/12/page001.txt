@@ -1,0 +1,62 @@
+" space travel 1
+
+t = 0
+
+start:
+   law 13
+   sys sysloc
+   dac .pbson
+   lac pww
+   dac 1f
+   dac 2f
+   lac pw
+   dac 3f
+   -32
+   dac cplan
+4:
+   fld; 1:0
+   fmp; 2:0
+   -1
+   tad aexp
+   dac aexp
+   fng
+   fad; fpone
+   fst; 3:0
+   lac 1b
+   tad d3
+   dac 1b
+   dac 2b
+   lac 3b
+   tad d3
+   dac 3b
+   isz cplan
+   jmp 4b
+   law dspl-1
+   dac clistp
+   dac lanflg
+   dzm crflg
+   dzm goflg
+   dzm .pbsint
+   dzm forflg
+   dzm bacflg
+   dzm dspflg
+   dzm locflg
+   dzm locpar
+   lac d1
+   dac par
+   jms dispname
+   fld; prsq+4
+   sqrt
+   fst; rpar
+   fst; y
+   fst; oy
+   fld; fpone
+   fst; sphi
+   fst; stheta
+   jms dspsca
+   fld; fpzero
+   fst; x
+   fst; ox
+   fst; cphi
+   fst; ctheta
+   law displist

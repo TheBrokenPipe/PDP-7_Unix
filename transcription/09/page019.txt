@@ -1,0 +1,62 @@
+
+   dac t
+   -4
+   dac t1
+1:
+   lac t i
+   lrss 9
+   sad o40
+   jmp putfn i
+   jms putc
+   lac t i
+   and o177
+   sad o40
+   jmp putfn i
+   jms putc
+   isz t
+   isz t1
+   jmp 1b
+   jmp putfn i
+
+done:
+   lac noc
+   sna
+   sys exit
+   and d1
+   sna cla
+   jmp 1f
+   jms putc
+   jmp done
+1:
+   lac noc
+   rcr
+   dac 1f
+   lac fo
+   sys write; iopt+1; 1:..
+   sys exit
+
+readdir: 0
+   lac fi
+   sys read; buf; 2048
+   sad .-1
+   jmp toobig
+   lrss 3
+   cma
+   tad d1
+   dac ndir
+   jmp readdir i
+
+findf: 0
+   law buf
+   dac t
+   lac ndir
+   dac t1
+1:
+   lac t i
+   sna
+   jmp 2f
+   isz t
+   lac t i
+   cma
+   tad maxfn
+   spa

@@ -1,0 +1,62 @@
+
+1:
+   lac i 8
+   jms putchar
+   isz nc
+   jmp 1b
+   jms newline
+   dzm nwd
+   dzm ne
+   lac in
+   dac un
+   jmp i break
+
+newline: 0
+   lac o12
+   jms putchar
+   isz nl
+   jmp i newline
+
+nline: 0
+   lac nl
+   sna
+   jmp i nline
+   sad bl
+   jmp i nline
+   jms newline
+   jmp i nline
+
+number: 0
+   dzm num
+   dzm sign
+   -1
+   dac any
+   jms skipcont
+1:
+   lac i 8
+   sad o12
+   jmp 3f
+   sad o53
+   jmp 2f
+   sad o55
+   jmp 2f
+   tad om72
+   sma
+   jmp 1b
+   tad o12
+   spa
+   jmp 1b
+   dac any
+   lac num
+   cll; mul; 10
+   lacq
+   tad any
+   dac num
+   jmp 1b
+2:
+   dac sign
+   jmp 1b
+3:
+   lac any
+   sma
+   jmp 1f

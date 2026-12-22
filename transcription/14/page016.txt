@@ -1,0 +1,62 @@
+
+   vx m 040
+   vy m 040 v
+   dnop
+   dnop
+dot:
+   lpenb
+   vx 0200
+   vy 040 iv
+   vx 05
+   vy 0 v
+   vx 0
+   vy m 05 v
+   vx m 05
+   vy 0 v
+   vx 0
+   vy 05 v
+   lpdis
+dbuf:
+   lpdis
+   scale 0
+   setx 0
+   sety 0
+   "
+   vx 01400 v
+   vx 0377
+   vy 0374 v
+   vx m 01377 v
+   vx m 0400
+   vy m 0374 v
+   "
+   setx 0
+   sety 0400
+   vx 01400 v
+   vx 0377
+   vy 0374 v
+   vx m 01377 v
+   vx m 0400
+   vy m 0374 v
+   "
+   setx 0
+   sety 01000
+   vx 01400 v
+   vx 0377
+   vy 0374 v
+   vx m 01377 v
+   vx m 0400
+   vy m 0374 v
+   "
+   setx 0
+   sety 01400
+   vx 01400 v
+   vx 0377
+   vy 0374 v
+   vx m 01377 v
+   vx m 0400
+   vy m 0374 v
+   dnop
+sbuf: .=.+1050
+board: .=.+64
+maxin: .=.+1
+force: .=.+1

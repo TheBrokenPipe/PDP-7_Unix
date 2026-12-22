@@ -1,0 +1,62 @@
+
+   jms get
+   jms getparm
+   dac t1
+   law in-1
+   jmp cpio
+cgr:
+   jms get
+   jms getparm
+   dac t1
+   law out-1
+cpio:
+   dac 11
+   lac 10
+   tad dm4
+   dac 10
+   lmq
+   -4
+   dac c1
+1:
+   lac i 10
+   dac i 11
+   isz c1
+   jmp 1b
+   lacq
+   dac 10
+   lac t1
+   jmp nparm
+
+getparm:0
+   lmq
+   -8
+   dac c1
+   lacq
+   skp
+1:
+   jms get
+   sad space
+   jmp 1b
+   jms checkdlm
+   jmp comerr
+   jmp 2f
+1:
+   jms get
+   jms checkdlm
+   jmp fill1
+2:
+   alss 9
+   isz c1
+   lmq
+   jms get
+   jms checkdlm
+   jmp fill
+   omq
+   dac i 10
+   isz c1
+   jmp 1b
+1:
+   jms get
+   jms checkdlm
+   jmp i getparm
+   jmp 1b

@@ -1,0 +1,62 @@
+
+   jms dispname
+   jmp i updshp
+
+inscr: 0
+   fng
+   fix
+   tad d383
+   spa
+   jmp i inscr
+   tad dm768
+   sma
+   jmp i inscr
+   isz inscr
+   jmp i inscr
+
+absxy: 0
+   sna
+   jmp 7f
+   lmq
+   lac fldins
+   dac 2f-1
+   dac 4f-1
+   lacq
+1:
+   dac absi
+   sna
+   jmp i absxy
+   tad fppar
+   dac 9f+t
+   lac i 9f+t
+5:
+   tad px
+   dac 2f
+fldins:
+   fld; absx
+   fad; 2:..
+   fst; absx
+   lac i 9f+t
+6:
+   tad py
+   dac 4f
+   fld; absy
+   fad; 4:..
+   fst; absy
+   lac fadins
+   dac 2b-1
+   dac 4b-1
+   lac absi
+   tad ppar
+   dac 9f+t
+   lac i 9f+t
+   jmp 1b
+7:
+   dzm absx
+   dzm absx+1
+   dzm absx+2
+   dzm absy
+   dzm absy+1
+   dzm absy+2
+   jmp i absxy
+

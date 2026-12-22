@@ -1,0 +1,62 @@
+
+o757777:0757777
+o600600:0600600
+
+junk:0
+junk1:0
+
+output:1
+input:0
+
+stbit:st
+fibit:fi
+holdlv:0
+rand1:0
+rand2:0
+
+
+symwrite:0
+symbot: symtab
+symsiz = 500
+symmax:symsiz
+
+equwrite:0
+equread:0
+equ = equread
+equbot: equtab
+equsiz = 500
+equmax: equsiz
+delta: 2
+mdelta:0-2
+
+sbsiz=50
+sbmax:sbsiz
+sbwrite:0
+sbbot:sbbuf
+
+fflag:0
+gflag:0
+ignore:.+1;0400000;0;0;0;0;0;0;4
+frame:rstack
+nframe:rstack+6
+env = ignore
+d.ii = d2
+d.env = d3
+d.blkmod = d3
+d.j = d4
+d.k = d5
+dffrmsz:6
+framsiz:4
+refrsz = d6
+gefrsz = d4
+ii: start
+k:0
+
+rsiz = 500
+rmax: rsiz
+rbot:rstack
+rtop:rstack+rsiz
+
+owrite:0
+obot:obuf
+osiz=64

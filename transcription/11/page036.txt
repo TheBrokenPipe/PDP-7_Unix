@@ -1,0 +1,62 @@
+
+   lac 1b
+   dac .+3
+   lac d1
+   sys write; ..; 4
+   jmp comerr
+
+lgout:
+   clq
+   lac d1
+   sys smes
+   sys exit
+
+
+d1: 1
+dm1: -1
+d4: 4
+dm4: -4
+d2: 2
+d7: 7
+o17: 017
+o17771: 017771
+o7777: 07777
+o777: 0777
+gr: 076
+ls: 074
+amper: &>
+semic: 073
+space: 040
+sharp: 043
+atsign: 0100
+newln: 012
+slash: 057
+in: 0;0;0;0
+out: 0;0;0;0
+errmes: 077012
+chcom: <ch>
+ready: 0100040
+delim: 012
+system: <sy>; <st>; <em>; spsp: 040040
+nargp: narg-1
+bootp: boot-1
+char: 0
+nread: -1
+lineb: .=.+128
+inbuf: .=.+64
+c1: .=.+1
+t1: .=.+1
+lnkflg: .=.+1
+narg: .=.+1
+args:
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,62 @@
+
+  jms sub   "!= 010
+  sna       "<  011
+  jmp 2f    ">= 100
+  spa       "=  101
+  jmp 1f    ">  110
+  lac d1   "a>b, code 001
+  jmp 3f
+1:lac d2   "a<b, code 100
+2:add d2   "a=b, code 010
+3:and ii i
+  sza
+  -1
+  cma
+  jmp result
+
+sub:0
+  cma
+  tad rand2
+  cma
+  jmp sub i
+
+roor:
+  lmq
+  lac rand2
+  omq
+  jmp result
+
+rosr:
+  lac rand2
+  add l.lrs
+  cll
+  jmp 1f
+rosl:
+  lac rand2
+  add l.lls
+  clq
+1:dac .+2
+  lac rand1
+  0
+  jmp result
+
+romn:
+  jms sub
+  cma
+  jmp .+2
+romx:
+  jms sub
+  ral
+  lac rand1
+  szl
+  lac rand2
+  jmp result
+
+romi:
+  cma
+  tad d1
+  jmp result
+
+roindir:
+  dac holdlv
+  lac holdlv i

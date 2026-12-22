@@ -1,0 +1,62 @@
+
+
+longout: 0
+   lac name
+   dac 0f
+   law stbuf
+   sys status; 0:..; maxfn
+   lac s.i
+   jms octal; -3
+   lac s.flags
+   jms octal; -2
+   lac s.uid
+   jms octal; -2
+   -1
+   tad s.nlinks
+   cma
+   jms octal; -2
+   lac s.size
+   jms octal; -5
+   jmp longout i
+
+octal: 0
+   lmq
+   lac d5
+   tad octal i
+   cma
+   dac t
+1:
+   llss 3
+   isz t
+   jmp 1b
+   lac octal i
+   dac t
+1:
+   ecla llss 3
+   tad o60
+   jms putc
+   isz t
+   jmp 1b
+   law 040
+   jms putc
+   isz octal
+   jmp octal i
+
+toobig:
+   law 076
+   jms putc
+   law 040
+   jms putc
+
+badfile:
+   lac name
+   jms putfn
+   law 040
+   jms putc
+   law 077
+   jms putc
+   law 012
+   jms putc
+   jmp loop
+
+putfn: 0

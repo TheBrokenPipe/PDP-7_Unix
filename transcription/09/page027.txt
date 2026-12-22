@@ -1,0 +1,62 @@
+
+   dzm r1f
+1:
+   lac o40
+   jmp read1 i
+r1f: 0
+
+getentry: 0
+   lac user
+   cll; mul; 16
+   lacq
+   dac 0f
+   lac fi
+   sys seek; 0:..; 0
+   lac fi
+   sys read; userdata; 16
+   sza
+   isz getentry
+   jmp getentry i
+
+putentry: 0
+   lac user
+   cll; mul; 16
+   lacq
+   dac 0f
+   lac fo
+   sys seek; 0:..; 0
+   lac fo
+   sys write; userdata; 16
+   jmp putentry i
+
+average:
+   jms messg; <ve>;<r 012; 0
+   jms paver
+   jmp gloop
+
+standing:
+   jms messg; <ta>; <nd>; 012; 0
+   lac user
+   dac 2f
+   dzm user
+   skp
+1:
+   isz user
+   jms getentry
+      jmp 1f
+   lac d1
+   sys write; u.name; 4
+   jms paver
+   jmp 1b
+1:
+   lac 2f
+   dac user
+   jms getentry
+      nop
+   jmp gloop
+2: 0
+
+paver: 0
+   lac u.ngames
+   sna
+   jmp 1f

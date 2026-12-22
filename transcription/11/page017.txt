@@ -1,0 +1,62 @@
+
+   lac d1
+   isz number
+   jmp i number
+1:
+   lac sign
+   sza
+   jmp 1f
+   lac num
+   isz number
+   jmp i number
+1:
+   sad o53
+   jmp 1f
+   lac i number
+   jms laci
+   cma
+   tad num
+   cma
+   isz number
+   jmp i number
+1:
+   lac i number
+   jms laci
+   tad num
+   isz number
+   jmp i number
+
+eject: 0
+   lac pl
+   sna
+   jmp i eject
+   lac nl
+   sna
+   jmp i eject
+1:
+   sad pl
+   jmp 1f
+   jms newline
+   lac nl
+   jmp 1b
+1:
+   dzm nl
+   jmp i eject
+
+storechar: 0
+   lmq
+   lac nc
+   sza
+   jmp 1f
+   law char-1
+   dac 10
+1:
+   lacq
+   dac i 10
+   jms width
+   cma
+   tad d1
+   tad ne
+   dac ne
+   -1
+   tad nc

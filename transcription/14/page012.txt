@@ -1,0 +1,62 @@
+
+   -1
+   dac 11 i
+   lac blinkpar
+   dac blk1 i
+   dac blk2 i
+   jmp dsboard i
+t = t+4
+
+getc: 0
+   cla
+   sys read; 9f+t; 1
+   sna spa
+   sys save
+   lac 9f+t
+   lrss 9
+   jmp getc i
+
+messg: 0
+   -1
+   tad messg
+   dac 9
+1:
+   lac 9 i
+   sna
+   jmp 1f
+   dac 9f+t
+   lac d1
+   sys write; 9f+t; 1
+   jmp 1b
+1:
+   lac d1
+   sys write; o12; 1
+   jmp 9 i
+t = t+1
+
+getpb: 0
+   sys time
+   lac pbadr i
+   and o2000
+   sza
+   sys exit
+   lac pbadr i
+   jmp getpb i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

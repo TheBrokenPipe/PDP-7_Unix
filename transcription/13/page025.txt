@@ -1,0 +1,62 @@
+
+  jmp result
+
+result:
+  dac junk
+  dac nframe i
+  isz nframe
+  lac ii i
+  and stbit
+  sna
+  jmp exprtest
+  lac junk
+  dac holdlv i
+  lac ii i
+  and fibit
+  sza
+  jms decnf
+  jmp goon
+
+exprtest:
+  lac ii i
+  and fibit
+  sna
+  jmp goon
+  jms decnf
+  lac nframe i
+  sza
+  -1
+  cma
+  dac fflag
+  jmp goon
+
+decnf:0
+  -1
+  tad nframe
+  dac nframe
+  lac nframe i
+  jmp decnf i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

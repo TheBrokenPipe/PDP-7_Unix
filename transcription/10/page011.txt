@@ -1,0 +1,62 @@
+
+   dac waitup
+   sys write; qsin; 1
+   lac waitup
+   sys write; qcos; 1
+   lac nballp
+   cll; mul; bvsize
+   lacq
+   dac 0f
+   lac waitup
+   sys write; list; 0:..
+   lac waitup
+   sys close
+   jmp dump i
+
+restore: 0
+   sys open; dmpname; 0
+   spa
+   sys save
+   dac waitup
+   sys read; qsin; 1
+   lac waitup
+   sys read; qcos; 1
+   lac nballp
+   cll; mul; bvsize
+   lacq
+   dac 0f
+   lac waitup
+   sys read; list; 0:..
+   sad 0b
+   skp
+   sys save
+   lac waitup
+   sys read; dump; 1
+   sza
+   sys save
+   lac waitup
+   sys close
+   jmp restore i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

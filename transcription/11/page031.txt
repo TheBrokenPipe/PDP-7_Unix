@@ -1,0 +1,62 @@
+
+   jmp 2f
+   -1
+   dac lnkflg
+   jmp loadcom
+
+2:
+   lac lnkflg
+   sna
+   jmp 3f
+   sys unlink; args
+3:
+   lac d1
+   sys write; args; 4
+   lac d1
+   sys write; errmes; 1
+   sys exit
+
+1:
+   lac lnkflg
+   sna
+   jmp 1f
+   sys unlink; args
+1:
+   lac in
+   sna
+   jmp 2f
+   cla
+   sys close
+   sys open; in; 0
+   sma
+   jmp 2f
+   lac d1
+   sys write; in; 4
+   lac d1
+   sys write; errmes; 1
+   sys exit
+2:
+   lac out
+   sna
+   jmp 1f
+   lac d1
+   sys close
+   lac o17
+   sys creat; out
+   spa
+   sys exit
+1:
+   lac narg
+   cma
+   dac t1
+   tad o17771
+   dac 017777
+   tad dm1
+   dac 8
+   and o7777
+   dac boot+2
+   cma
+   tad d7
+   dac clear
+   lac nargp
+   dac 9

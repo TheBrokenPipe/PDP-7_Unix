@@ -1,0 +1,62 @@
+"     put symbuf symbol into table
+
+table:
+  lac equwrite
+  dac equ
+  jms between; add d0; add equmax
+  jms halt
+  add delta
+  dac equwrite
+  lac equ
+  add equbot
+  tad m1
+  dac 8
+  lac symwrite
+  dac 8 i
+  add symbot
+  dac 2f
+  lac mdelta
+1:dzm 8 i
+  tad d1
+  spa
+  jmp 1b
+  lac sbbot
+  jms move
+2:0
+  add o400000
+  cma
+add symbot
+  cma
+  add o400000
+  and o17777
+  dac symwrite
+  jms between; add d0; add symmax
+  jms halt
+  jmp goon
+
+"     find occurrence of symbuf symbol in equtab
+
+prev:
+  lac equ
+  jmp find+1
+find:
+  lac equwrite
+  dac 9f+t
+  lac o777
+  jms sbput
+  lac sbbot
+  dac 2f
+1:lac 9f+t
+  tad mdelta
+  dac 9f+t
+  spa
+  jmp nuts
+  add equbot
+  dac junk
+  lac junk i
+  add symbot
+  jms comp
+2:0
+  jmp 1b
+  lac 9f+t
+  dac equ

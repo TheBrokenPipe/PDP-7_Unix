@@ -1,0 +1,62 @@
+
+   dac i 9
+   sad o12
+   jmp 1f
+   sad o40
+   jmp 1b
+   lac o10
+   dac i 9
+   lac o137
+   dac i 9
+   jmp 1b
+1:
+   law tchar-1
+   dac 8
+   law rawchar-1
+   dac 9
+1:
+   lac i 8
+   dac i 9
+   sad o12
+   jmp i undline
+   jmp 1b
+
+center: 0
+   dac ce
+   law rawchar-1
+   dac 8
+   law tchar-1
+   dac 9
+   dzm wne
+1:
+   lac i 8
+   dac i 9
+   sad o12
+   jmp 1f
+   jms width
+   tad wne
+   dac wne
+   jmp 1b
+1:
+   -1
+   tad wne
+   spa
+   jmp i center
+   cma
+   tad ll
+   tad in
+   lrss 1
+   cma
+   tad d1
+   sma
+   -1
+   dac c
+   law tchar-1
+   dac 8
+   law rawchar-1
+   dac 9
+   lac o40
+1:
+   dac i 9
+   isz c
+   jmp 1b

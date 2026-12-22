@@ -1,0 +1,62 @@
+
+  tad ams
+  sma
+  jmp 5f
+  isz aexp
+  nop
+  lrs 1
+5:xor rsign
+  dac ams
+  lacq
+  dac ans
+  jmp i q
+2:dzm aexp
+  dzm ams
+  dzm ans
+  jmp i q
+"
+q:0
+fdv = jms q
+  lac i q
+  garg
+  isz q
+  lac hms
+  sna
+  sys save
+  ral
+  dac 2f
+  dac 3f
+  dac 4f
+  -1
+  tad hexp
+  cma
+  tad aexp
+  dac aexp
+  lac ans
+  lmq
+  lac ams
+  sna cll
+  jmp 8f
+  div
+2:0
+  szl
+  sys save
+  dac ce10
+  lacq
+  dac 5f
+  lac ce10
+  frdiv
+3:0
+  szl
+  sys save
+  lacq
+  dac ce10
+  lac hls
+  and o377777
+  frdiv
+4:0
+  szl
+  sys save
+  lacq
+  dac 2b
+  spa cla

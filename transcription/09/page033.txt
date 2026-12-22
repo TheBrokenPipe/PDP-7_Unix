@@ -1,0 +1,62 @@
+
+   -6
+   dac c3
+1:
+   cla
+   llss 3
+   tad o60
+   jms putc
+   isz c3
+   jmp 1b
+   law 040
+   jms putc
+   lac type
+   jms putc
+   law 012
+   jms putc
+   jmp print
+undef:
+   -8
+   dac c3
+1:
+   law 040
+   jms putc
+   isz c3
+   jmp 1b
+   law 0165
+   jms putc
+   law 012
+   jms putc
+   jmp print
+
+done:
+   lac noc
+   sna
+   sys exit
+   and d1
+   sna cla
+   jmp 1f
+   jms putc
+   jmp done
+1:
+   lac noc
+   rcr
+   dac 1f
+   lac fo
+   sys write; iopt+1; 1:..
+   sys exit
+
+putc: 0
+   and o777
+   dac 2f+1
+   lac opt
+   dac 2f
+   add o400000
+   dac opt
+   spa
+   jmp 1f
+   lac 2f i
+   xor 2f+1
+   jmp 3f
+1:
+   lac 2f+1

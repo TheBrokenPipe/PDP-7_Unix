@@ -1,0 +1,62 @@
+
+   <ad>; jmp casead; ncase = ncase+1
+   <bp>; jmp casebp; ncase = ncase+1
+   <br>; jmp casebr; ncase = ncase+1
+   <cc>; jmp casecc; ncase = ncase+1
+   <ce>; jmp casece; ncase = ncase+1
+   <ds>; jmp caseds; ncase = ncase+1
+   <fi>; jmp casefi; ncase = ncase+1
+   <in>; jmp casein; ncase = ncase+1
+   <li>; jmp caseli; ncase = ncase+1
+   <ll>; jmp casell; ncase = ncase+1
+   <ls>; jmp casels; ncase = ncase+1
+   <na>; jmp casena; ncase = ncase+1
+   <ne>; jmp casene; ncase = ncase+1
+   <nf>; jmp casenf; ncase = ncase+1
+   <pl>; jmp casepl; ncase = ncase+1
+   <sp>; jmp casesp; ncase = ncase+1
+   <ss>; jmp casess; ncase = ncase+1
+   <ti>; jmp caseti; ncase = ncase+1
+   <ul>; jmp caseul; ncase = ncase+1
+   <un>; jmp caseun; ncase = ncase+1
+
+" control cases
+casead:
+   jms break
+   -1
+   dac ad
+   jmp i control
+
+casebp:
+   jms break
+   jms eject
+   jmp i control
+
+casebr:
+   jms break
+   jmp i control
+
+casecc:
+   jms skipcont
+   lac i 8
+   sad o12
+   jmp i control
+   dac cc
+   jmp i control
+
+casece:
+   jms break
+   jms number; d0
+   spa
+   cla
+   dac ce
+   jms need; ce
+   jmp i control
+
+caseds:
+   jms break
+   lac d2
+   dac ls
+   jmp i control
+
+casefi:

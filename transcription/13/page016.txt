@@ -1,0 +1,62 @@
+
+  jmp 3f
+  and 9f+t+1 i   "do both start with eof?
+  spa
+2:isz comp
+  jmp comp i
+3:and o600600  "is there an eof?
+  sza
+  jmp 2b
+  isz 9f+t
+  isz 9f+t+1
+  jmp 1b
+t=t+1   "address of string 1
+t=t+1  "address of string 2
+
+
+obuild:0
+  lmq
+  lac owrite
+  add obot
+  dac 2f
+  lacq
+1:jms move
+2:0
+  cma
+  add obot
+  cma
+  dac owrite
+  jms cbetween; add d0; add omax
+   skp
+  jmp obuild i
+
+  lac lochunk
+  jms oflush
+  lac obot
+  dac 2b
+  add lochunk
+  jmp 1b
+
+oflush:0
+  dac 2f
+  lac obot
+  dac 1f
+  lac output
+  sys write
+1:0
+2:0
+  jmp oflush i
+
+" outputs octal string from sesignated value
+
+octal:
+  isz ii
+  lac ii i
+  dac 2f
+  lac 1f
+  jms twoktab
+  lac 2f i
+
+1:gf geoctal x
+2:0
+

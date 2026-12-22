@@ -1,0 +1,62 @@
+   " space travel 2
+
+absv: 0
+   dzm absx
+   dzm absx+1
+   dzm absx+2
+   dzm absy
+   dzm absy+1
+   dzm absy+2
+1:
+   dac absi
+   sna
+   jmp i absv
+   tad fppar
+   dac 9f+t
+   jms invert
+   fld; ftmp1
+   fng
+   fad; absx
+   fst; absx
+   fld; ftmp2
+   fng
+   fad; absy
+   fst; absy
+   jms invert
+   fld; ftmp1
+   fad; absx
+   fst; absx
+   fld; ftmp2
+   fad; absy
+   fst; absy
+   lac absi
+   tad ppar
+   dac 9f+t
+   lac i 9f+t
+   jmp 1b
+
+invert: 0
+   lac i 9f+t
+   dac fcplan
+   tad pww
+   dac 1f
+   dac 2f
+   lac fcplan
+   tad px
+   dac 3f
+   lac fcplan
+   tad py
+   dac 4f
+   fld; 1:..
+   fng
+   fst; 2:..
+   jms updpln
+   fld; 3:..
+   fst; ftmp1
+   fld; 4:..
+   fst; ftmp2
+   jmp i invert
+
+   t = t+1
+
+updpln: 0

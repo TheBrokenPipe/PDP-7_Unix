@@ -1,0 +1,62 @@
+
+  jmp jget i
+  lac j
+  add o400000
+  dac j
+  jmp 1b
+
+" read more input - filthy code, enough to make disk &
+" terminal input work.  Theae only deliver full count
+" except at eof or 1 word
+
+jmore:
+and o377700
+  dac jmin
+  add ljsiz
+  dac 9f+t
+  lac jmax
+  jms cbetween; add jmin; add 9f+t
+  lac jmin
+  dac jmax
+  dac 1f
+  cma
+  add jmin
+  cma
+  add jbot
+  dac 2f
+  lac input
+  sys seek
+1:0;0
+  -1
+  dac 2f i
+  lac input
+  sys read
+2:0;jsiz
+  sna
+  lac d1
+  add jmax
+  dac jmax
+  jmp jget+1
+t=t+1
+
+"     gets next character from input
+
+getj:0
+  lac j
+  jms jget
+  dac junk
+  lac j
+  add o400000
+  dac j
+  lac junk
+  jmp getj i
+
+" compare two strings - assume both left justified
+
+comp:0
+  dac 9f+t
+  lac comp i
+  dac 9f+t+1
+  isz comp
+1:lac 9f+t i
+  sad 9f+t+1 i

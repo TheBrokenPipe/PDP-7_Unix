@@ -1,0 +1,62 @@
+
+   jms mark; 1
+   jmp heur i
+t = t+2
+
+addpri: 0
+   clq
+   law line-1
+   dac 8
+   -76
+   dac 9f+t
+   dzm force
+1:
+   cla
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   sad o2000
+   isz force
+   dac 9f+t+1
+   rtr;rtr;rtr;rar
+   xor 9f+t+1
+   and o77
+   tad 2f
+   dac .+2
+   lacq
+   tad ..
+   lmq
+   isz 9f+t
+   jmp 1b
+   law plane-1
+   dac 8
+   -18
+   dac 9f+t
+1:
+   -16
+   dac 9f+t+1
+   cla
+0:
+   xct 8 i
+   isz 9f+t+1
+   jmp 0b
+pstrat:
+   jms 3f; 04002; 1
+   jms 3f; 03001; 15
+   jms 3f; 04001; 20
+   jms 3f; 1; 1
+   isz 9f+t
+   jmp 1b
+   lacq
+   dac pri
+   jmp addpri i
+2: tad pritab
+3: 0
+   sad 3b i
+   jmp 1f
+   isz 3b
+   isz 3b
+   jmp 3b i
+1:
+   isz 3b

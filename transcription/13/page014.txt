@@ -1,0 +1,62 @@
+move: 0
+  dac 9f+t
+  lac move i
+1:dac 2f
+  lac 9f+t
+  jms lchar
+  dac 9f+t+1
+  jms dchar
+2: 0
+  lac 9f+t+1
+  sad o777
+  jmp 3f
+  lac o400000
+  add 9f+t
+  dac 9f+t
+  lac o400000
+  add 2b
+  jmp 1b
+
+3:isz move
+  lac 2b
+  jmp move i
+t=t+1   "source address
+t=t+1   "source character
+
+lchar:0
+  dac junk
+  ral
+  lac junk i
+  snl
+  lrs 9
+  and o777
+  jmp lchar i
+
+dchar:0
+  lmq
+  lac dchar i
+  dac junk
+  spa
+  jmp 1f
+  llss 9
+  lac o777
+  jmp .+2
+1:0777000
+  and junk i
+  omq
+  dac junk i
+  isz dchar
+  jmp dchar i
+
+
+"     gets designated character from input
+jget:0
+1:lac j
+  jms cbetween; add jmin; add jmax
+  jmp jmore
+  cma
+  add jmin
+  cma
+  add jbot
+  jms lchar
+  jms class; add ignore

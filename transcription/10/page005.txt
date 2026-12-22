@@ -1,0 +1,62 @@
+
+   dac 15 i
+
+   law circle-1
+   dac 8
+   -circsize
+   dac 9f+t+1
+2:
+   lac 8 i
+   dac 15 i
+   isz 9f+t+1
+   jmp 2b
+
+" degrade velocity
+   jms frict
+
+" edge collision
+
+   lac lefttest
+   tad ball1+x
+   sma
+   jmp 2f
+   jms pocketlr
+      jmp 4f
+   lac ball1+vx
+   sma
+   jmp 2f
+   cma
+   tad d1
+   dac ball1+vx
+2:
+   lac bottest
+   tad ball1+y
+   sma
+   jmp 2f
+   jms pockettb
+      jmp 4f
+   lac ball1+vy
+   sma
+   jmp 2f
+   cma
+   tad d1
+   dac ball1+vy
+2:
+   lac righttest
+   tad ball1+x
+   spa
+   jmp 2f
+   jms pocketlr
+      jmp 4f
+   lac ball1+vx
+   spa
+   jmp 2f
+   cma
+   tad d1
+   dac ball1+vx
+2:
+   lac toptest
+   tad ball1+y
+   spa
+   jmp 2f
+   jms pockettb

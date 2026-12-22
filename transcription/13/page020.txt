@@ -1,0 +1,62 @@
+
+  jmp goon
+t=t+1 "next equtab location to test
+
+sbput:0
+  lmq
+  lac sbwrite
+  add sbbot
+  dac 1f
+  lacq
+  jms dchar
+1:0
+  lac sbwrite
+  add o400000
+  dac sbwrite
+  jms cbetween; add d0; add sbmax
+  jms halt
+  jmp sbput i
+
+getname:
+  lac equ
+  add equbot
+  dac 9f+t
+  lac 1f
+  jms twoktab; lac 9f+t i
+
+1:gf .+1 x
+  lac ii
+  dac 8
+  lac 8 i
+  add symbot
+  and o17777
+  jms obuild
+  jmp ggoon
+t=t+1   "equtable entry
+
+" puts double word entries in ktab and gives
+"pointer to first as result
+
+twoktab:0
+  jms kput
+  lac l.gk
+  add k
+dac nframe i
+  isz nframe
+  xct twoktab i
+  jms kput
+  jmp goon
+
+
+
+
+
+
+
+
+
+
+
+
+
+

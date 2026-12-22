@@ -1,0 +1,62 @@
+
+   dac i 15
+   sad newln
+   jmp i rline
+   sad sharp
+   jmp psharp
+   sad atsign
+   jmp 2b
+   jmp 1b
+psharp:
+   -1
+   tad 15
+   sad 2b
+   jmp 2b
+   tad dm1
+   dac 15
+   jmp 1b
+
+getcha: 0
+   lac char
+   dzm char
+   sza
+   jmp i getcha
+   isz nread
+   jmp 1f
+   cla
+   sys read; inbuf; 64
+   spa sna
+   jmp lgout
+   cma
+   tad d1
+   dac nread
+   law inbuf-1
+   dac 14
+1:
+   lac i 14
+   lmq
+   and o777
+   dac char
+   ecla llss 9
+   jmp i getcha
+
+doch:
+   lac narg
+   lrss 2
+   cma
+   tad d1
+   dac narg
+   law args+4
+   dac 1f
+2:
+   isz narg
+   skp
+   jmp comretrn
+   sys chdir; 1:0
+   spa
+   jmp cherr
+   lac 1b
+   tad d4
+   dac 1b
+   jmp 2b
+cherr:

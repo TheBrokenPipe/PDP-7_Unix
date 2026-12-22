@@ -1,0 +1,62 @@
+
+   jmp i control
+
+casepl:
+   jms number; pl
+   spa
+   cla
+   dac pl
+   jms topbot
+   jmp i control
+
+casesp:
+   jms break
+   jms number; d0
+   cma
+   tad d1
+   sma
+   jmp i control
+   dac c
+1:
+   jms nline
+   isz c
+   jmp 1b
+   jmp i control
+
+casess:
+   jms break
+   lac d1
+   dac ls
+   jmp i control
+
+caseti:
+   jms break
+   jms number; in
+   spa
+   cla
+   dac un
+   jmp i control
+
+caseul:
+   jms number; d0
+   spa
+   cla
+   dac ul
+   jmp i control
+
+caseun:
+   jms number; d0
+   tad in
+   sma
+   cla
+   dac un
+   jmp i control
+
+" selected short routines
+skipcont: 0
+   law rawchar-1
+   dac 8
+1:
+   lac i 8
+   sad o40
+   jmp 1f

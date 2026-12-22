@@ -1,0 +1,62 @@
+
+  isz nframe
+  jmp goon
+
+kput:0
+  isz k
+  dac junk1
+  lac k
+  jms between; add d0; add kmax
+  jms halt
+  add kbot
+  dac junk
+  lac junk1
+  dac junk i
+  jmp kput i
+
+s0get:0
+  lac frame
+  xct s0get i
+  dac junk
+  lac junk i
+  isz s0get
+  jmp s0get i
+
+s1get:0
+  lac frame i
+  xct s1get i
+  dac junk
+  lac junk i
+  isz s1get
+  jmp s1get i
+
+s0put:0
+  lmq
+  lac frame
+  xct s0put i
+  dac junk
+  lacq
+  dac junk i
+  isz s0put
+  jmp s0put i
+"     here is the generaion interpreter
+"     the k table cant move while its active
+
+geno:
+ggoon:
+  lac ii i
+  isz ii
+  and exitmask
+  sza
+  jmp retreat
+ginterp:
+  las   "trace check
+  and d6
+  sna
+  jmp .+3
+  lac bugg
+  jms bug
+
+  lac ii i
+  lrss 14
+  and o7

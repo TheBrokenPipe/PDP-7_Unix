@@ -1,0 +1,62 @@
+
+   jms put
+   jms put
+   jms put
+
+" fourth row
+
+   -diam3
+   tad ball1+y
+   dac ball1+y
+   -diam-diam-rad
+   tad ball1+x
+   dac ball1+x
+   jms put
+   jms put
+
+" last row
+
+   -diam3
+   tad ball1+y
+   dac ball1+y
+   -diam-rad
+   tad ball1+x
+   dac ball1+x
+   jms put
+
+   jmp ballinit i
+
+put: 0
+   jms putball; ball1; 9f+t
+   -diam-1
+   cma
+   tad ball1+x
+   dac ball1+x
+   isz 9f+t
+   jmp put i
+   jmp put i
+t = t+1
+
+getball: 0
+   -1
+   tad getball i
+   dac 8
+   isz getball
+   lac getball i
+   dac 9f+t
+   lac nballp
+   tad 9f+t i
+   cll; mul; bvsize
+   lacq
+   tad listpm1
+   dac 9
+   -bvsize
+   dac 9f+t
+1:
+   lac 9 i
+   dac 8 i
+   isz 9f+t
+   jmp 1b
+   isz getball
+   jmp getball i
+

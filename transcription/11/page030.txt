@@ -1,0 +1,62 @@
+" sh
+
+clear:
+   jmp shell
+
+1:
+   dzm i 8
+   isz clear
+   jmp 1b
+   lacq
+   jmp 017771
+zerop: .-1
+
+comerr:
+   lac d1
+   sys write; errmes; 1
+
+
+shell:
+   lac d1
+   sys write; ready; 1
+shell1:
+   lac delim
+   sad newln
+   jms rline
+   jms getcom
+   lac narg
+   sna
+   jmp comretrn
+   lac args
+   sad chcom
+   skp
+   jmp 3f
+   lac args+1
+   sad spsp
+   jmp doch
+3:
+   sys fork
+      skp
+      jmp loadcom
+   spa
+   jmp comerr
+   lmq
+   lac delim
+   sad amper
+   jmp shell1
+   lacq
+   clq
+   sys smes
+comretrn:
+   lac delim
+   sad newln
+   jmp shell
+   jmp shell1
+
+
+loadcom:
+   sys open; args; 0
+   sma
+   jmp 1f
+   sys link; system; args; args
+   spa

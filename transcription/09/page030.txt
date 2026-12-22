@@ -1,0 +1,62 @@
+
+g2: .=.+1
+g3: .=.+1
+g4: .=.+1
+rand: .=.+1
+user: .=.+1
+userdata:
+   u.name: .=.+4
+   u.ngames: .=.+1
+   u.nguess: .=.+1
+   u.ntime: .=.+1
+   u.npenalty: .=.+1
+   u.hguess: .=.+1
+   u.lguess: .=.+1
+   u.htime: .=.+1
+   u.ltime: .=.+1
+   . = userdata+16
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

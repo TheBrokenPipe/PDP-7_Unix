@@ -1,0 +1,62 @@
+
+   tad dm1
+   sad stime
+   jmp loop
+   tad d1
+   dac stime
+   lac .pb i
+   als 7
+   spa
+   sys exit
+
+   lac displist
+   dac 15
+
+   -nball
+   dac 9f+t
+
+" q and stich controls
+
+   jms getball; ball1; 9f+t
+   lac ball1+vx
+   lmq
+   lac ball1+vy
+   omq
+   sza
+   jmp 1f
+   jms stickcont
+   jms putball; ball1; 9f+t
+
+1:
+   jms getball; ball1; 9f+t
+
+" if in pocket, ignore
+
+   lac ball1+sflg
+   spa
+   jmp 4f
+   lac 9
+   dac 14
+
+" update
+
+   lac ball1+vx
+   lrss 6
+   tad ball1+x
+   and o177777
+   dac ball1+x
+   lac ball1+vy
+   lrss 6
+   tad ball1+y
+   and o177777
+   dac ball1+y
+
+" display
+
+   lac ball1+x
+   lrss 6
+   xor o142000 " setx
+   dac 15 i
+   lac ball1+y
+   lrss 6
+   xor o164000 " sety

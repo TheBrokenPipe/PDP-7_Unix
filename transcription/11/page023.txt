@@ -1,0 +1,62 @@
+
+1:
+   lac i 8
+   dac i 9
+   sad o12
+   jmp i center
+   jmp 1b
+
+width: 0
+   sad o10
+   jmp 1f
+   lac d1
+   jmp i width
+1:
+   -1
+   jmp i width
+
+eibufp: ibuf+64
+ibufp: ibuf
+eobufp: obuf+64
+obufp: obuf
+input: 0
+output: 1
+ls: 1
+ce: 0
+in: 0
+un: 0
+ul: 0
+ma1: -5
+bl: 55
+ll: 50
+nwd: 0
+nl: 0
+nc: 0
+ne: 0
+pl: 66
+ad: -1
+fi: -1
+cc: .>
+
+o12: 012
+o40: 040
+o177: 0177
+o53: 053
+om72: -072
+o55: 055
+o400000: 0400000
+o10: 010
+d11: 11
+d55: 55
+o137: 0137
+d1: 1
+d2: 2
+d4: 4
+dm4: -4
+d0: 0
+dm1: -1
+
+c: .=.+1
+nrem: .=.+1
+ndiv: .=.+1
+num: .=.+1

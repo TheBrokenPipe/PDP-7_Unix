@@ -1,0 +1,62 @@
+
+   jmp 2f+1
+   lac t
+   dac maxfp
+   lac t i
+   dac maxfn
+   skp
+2:
+   isz t
+   lac t
+   tad d7
+   dac t
+   isz t1
+   jmp 1b
+
+   lac maxfp
+   dac 8
+   lac 8 i
+   dac maxfn+1
+   lac 8 i
+   dac maxfn+2
+   lac 8 i
+   dac maxfn+3
+   jmp findf i
+
+putc: 0
+   and o177
+   dac 2f+1
+   lac opt
+   dac 2f
+   add o400000
+   dac opt
+   spa
+   jmp 1f
+   lac 2f i
+   xor 2f+1
+   jmp 3f
+1:
+   lac 2f+1
+   alss 9
+3:
+   dac 2f i
+   isz noc
+   lac noc
+   sad d128
+   skp
+   jmp putc i
+   lac fo
+   sys write; iopt+1; 64
+   lac iopt
+   dac opt
+   dzm noc
+   jmp putc i
+2: 0;0
+fi: 0
+opt: .+2
+iopt: .+1; .=.+64
+noc: 0
+fo: 1
+longflg: 0
+
+d1: 1

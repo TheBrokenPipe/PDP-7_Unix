@@ -1,0 +1,62 @@
+" p2
+
+frict: 0
+   las
+   and d1
+   sza
+   jmp frict i
+   lac ball1+vx
+   cll; muls; frfac
+   dac ball1+vx
+   lac ball1+vy
+   cll; muls; frfac
+   dac ball1+vy
+   gsm
+   dac 9f+t
+   lac ball1+vx
+   gsm
+   tad 9f+t
+   tad minvx
+   sma
+   jmp frict i
+   dzm ball1+vx
+   dzm ball1+vy
+   jmp frict i
+t = t+1
+
+ballball: 0
+   llss 15 " x**2+y**2 in q
+   cma
+   tad o300000
+   dac 1f; dac 2f
+   lac ball2+y
+   cma
+   tad ball1+y
+   cma
+   cll; muls; 1:..; llss 6
+   dac sin
+   lac ball2+x
+   cma
+   tad ball1+x
+   cma
+   cll; muls; 2:..; llss 6
+   dac cos
+
+" calculate closing velocities
+
+   lac ball1+vx
+   gsm
+   dac .+3
+   lac cos
+   muls; ..; llss 3
+   dac 9f+t
+   lac ball1+vy
+   gsm
+   dac .+3
+   lac sin
+   muls; ..; llss 3
+   tad 9f+t
+   dac vp1
+
+   lac ball2+vx
+   gsm

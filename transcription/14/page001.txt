@@ -1,0 +1,62 @@
+" ttt1.s
+
+t = 0
+   lac 017777
+   tad d1
+   dac 9f+t
+   lac 9f+t i
+   sad qdt
+   skp
+   jmp loop
+   dac dspflg
+   law sbuf-1
+   dac blk1
+   dac blk2
+   jms dsboard
+   law dbuf
+   sys capt
+   law 16
+   sys sysloc
+   tad d1
+   dac lpadr
+   law 13
+   sys sysloc
+   dac pbadr
+   dzm lpadr i
+loop:
+   jms move
+   jms must; jmp loop
+   lac imaxin
+   dac maxin
+   law stack-1
+   dac 10
+   jms try; jmp unwind
+   jms heur; jmp loop
+
+unwind:
+   lac 12
+   dac 9f+t
+1:
+   lac 9f+t i
+   jms mark; 1
+   -1
+   tad 9f+t
+   dac 9f+t
+   lac 9f+t i
+   spa
+   jmp done
+   jms mark; 512
+   -1
+   tad 9f+t
+   dac 9f+t
+   lac dspflg
+   sna
+   jmp 1b
+   jms getpb
+   sza
+   jmp .-2
+   jms getpb
+   sna
+   jmp .-2
+   jmp 1b
+t = t+1

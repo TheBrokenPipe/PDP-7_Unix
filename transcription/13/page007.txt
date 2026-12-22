@@ -1,0 +1,62 @@
+"     recognition stack frame advance
+
+advance:0
+  lac frame
+  dac 8
+  lac advance i
+  dac 8 i
+  lac ii
+  dac 8 i
+  lac ignore
+  dac 8 i
+  lac j
+  dac 8 i
+  lac k
+  dac 8 i
+  lac frame
+  dac nframe i
+  lac nframe
+  dac frame
+  add dffrmsz
+  dac nframe
+  dac nframe
+  jms between; add rbot; add rtop
+  jms halt
+  isz advance
+  jmp advance i
+
+retreat:
+  dzm junk
+  lac gflag
+  sza
+  jmp 1f
+  jms bundlep
+  dac junk
+1:lac frame
+  dac nframe
+  lac frame i
+  dac frame
+  dac 8
+  lac 8 i
+  dac 3f   "retrun address
+  lac 8 i
+  dac ii
+  lac 8 i
+  dac ignore
+  lac fflag
+  sna
+  jmp 2f
+  lac 8 i   "restore j and k on failure
+  dac j
+  lac 8 i
+  dac k
+2:lac junk
+  sna
+  jmp 3f
+  dac nframe i   "stass reslts
+  isz nframe
+3:jmp
+
+" bundle up results and return single pointer to them in ac
+" return 0 if no results
+

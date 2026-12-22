@@ -1,0 +1,62 @@
+
+  dac 9f+t
+  sna
+  jmp goon
+  jms nframe0
+  dac nframe
+  lac 9f+t
+  dac nframe i
+  isz nframe
+  jmp goon
+t=t+1
+
+"   jms between;add a; add b; skip if a<=ac<b
+
+between:0
+  dac 9f+t
+  cma
+  xct between i
+  isz between
+  sma
+  jmp 1f
+  lac 9f+t
+  cma
+  xct between i
+  isz between
+  sma
+1:isz between
+  lac 9f+t
+  jmp between i
+t=t+0   "shared with next temporary
+
+
+
+"  jms cbetween; add a; add b; skip if a<=ac<b where ac
+"   contains a character address
+
+cbetween:0
+  dac 9f+t
+  cma
+  xct cbetween i
+  isz cbetween
+  ral
+  sma
+  jmp 1f
+  lac 9f+t
+  cma
+  xct cbetween i
+  isz cbetween
+  ral
+  sma
+1:isz cbetween
+  lac 9f+t
+  jmp cbetween i
+t=t+1   "ac contents
+
+
+
+
+
+
+
+

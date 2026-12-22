@@ -1,0 +1,62 @@
+
+   0220002
+   circsize = .-circle
+
+.pb: .=.+1
+.sw: .=.+1
+stime: .=.+1
+waitup: .=.+1
+sin: .=.+1
+cos: .=.+1
+vp1: .=.+1
+vp2: .=.+1
+vt1: .=.+1
+vt2: .=.+1
+displist: .=.+1
+9: .=.+t
+ball1:
+   sflg = .-ball1
+   .=.+1
+   x = .-ball1
+   .=.+1
+   y = .-ball1
+   .=.+1
+   vx = .-ball1
+   .=.+1
+   vy = .-ball1
+   .=.+1
+bvsize = .-ball1
+ball2:
+   .=.+bvsize
+list:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

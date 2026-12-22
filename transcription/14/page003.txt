@@ -1,0 +1,62 @@
+
+   dac blk1 i
+   dac blk2 i
+   dac 9f+t i
+1:
+   dzm lpadr i
+   lacq
+   cma
+   tad sbufp
+   cma
+   lrss 4
+   dac 9f+t
+   and o77
+   sad 9f+t
+   skp
+   jmp dspmove
+   tad boardp
+   dac blink
+   lac 9f+t
+   alss 4
+   tad sbufp
+   dac 9f+t
+   lac blinkpar
+   dac 9f+t i
+   jmp dspmove
+
+pbhit:
+   lac blink
+   sna
+   jmp dspmove
+   jms mark; 512
+   dzm blink
+   jmp move i
+t = t+2
+
+must: 0
+
+" check for 3g,4g,4b
+
+   law line-1
+   dac 8
+   -76
+   dac 9f+t
+   dzm 9f+t+1
+   dzm 9f+t+2
+1:
+   cla
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   sad o4
+   jmp done
+   sad o4000
+   jmp done
+   sad o3
+   dac 9f+t+2
+   sad o3000
+   skp
+   jmp 2f
+   -4
+   tad 8

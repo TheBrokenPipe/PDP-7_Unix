@@ -1,0 +1,62 @@
+
+   sad ch.y
+   skp
+   sys exit
+   jms newline
+   lac name
+   dac u.name
+   lac name+1
+   dac u.name+1
+   lac name+2
+   dac u.name+2
+   lac name+3
+   dac u.name+3
+   dzm u.ngames
+   dzm u.nguess
+   dzm u.ntime
+   dzm u.npenalty
+   jms putentry
+   jmp gloop
+
+gstart1:
+   jms messg; <es>; 012; 0
+
+gstart:
+   jms random
+   dac a1
+1:
+   jms random
+   sad a1
+   jmp 1b
+   dac a2
+1:
+   jms random
+   sad a1
+   jmp 1b
+   sad a2
+   jmp 1b
+   dac a3
+1:
+   jms random
+   sad a1
+   jmp 1b
+   sad a2
+   jmp 1b
+   sad a3
+   jmp 1b
+   dac a4
+   dzm nguess
+
+guessloop:
+   jms readguess
+   lac nguess
+   sza
+   jmp 1f
+   sys time
+   lacq
+   rcr
+   dac stime
+1:
+   dzm nbull
+   dzm ncow
+   lac g1

@@ -1,0 +1,62 @@
+
+octal: 0
+   dac c
+   law tbuf-1
+   dac 8
+   lac o40
+   dac 8 i
+1:
+   lacq
+   and o7
+   tad o60
+   dac 8 i
+   lrs 3
+   isz c
+   jmp 1b
+   lac 8
+   dac c
+1:
+   lac c i
+   dac 12 i
+   sad o40
+   jmp octal i
+   -1
+   tad c
+   dac c
+   jmp 1b
+
+dotdot:
+   056056; 040040; 040040; 040040
+
+d1: 1
+d2: 2
+d3: 3
+d8: 8
+d14: 14
+d12: 12
+o12: 012
+o60: 060
+o40: 040
+o7: 7
+d4: 4
+dm4: -4
+
+c: .=.+1
+
+statbuf:
+   iflags: .=.+1
+   .=.+7
+   iuid: .=.+1
+   inlks: .=.+1
+   isize: .=.+1
+   .=.+1
+   ii: .=.+1
+
+obuf: .=.+19
+tbuf: .=.+10
+
+
+
+
+
+

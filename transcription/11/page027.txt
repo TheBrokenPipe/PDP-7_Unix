@@ -1,0 +1,62 @@
+
+      lac d1
+2: alss 0
+      dac bit
+      lac i t6
+      and bit
+      sza
+      jmp dup
+      lac i t6
+      xor bit
+      dac i t6
+      jmp i dupcheck
+
+badadr:
+      jms print
+      lac d1
+      sys write; badmes; 3
+      jmp i dupcheck
+badmes:
+      < b>;<ad>;<r 012
+
+dup:
+      lac t5
+      jms print
+      lac d1
+      sys write; dupmes; 3
+      jmp i dupcheck
+dupmes:
+      < d>;<up>;<a 012
+
+print: 0
+      lmq
+      law prbuf-1
+      dac 8
+      -6
+      dac t6
+1:
+      cla
+      llss 3
+      tad o60
+      dac i 8
+      isz t6
+      jmp 1b
+      lac d1
+      sys write; prbuf; 6
+      jmp i print
+
+part2:
+      lac icnt
+      jms print
+      lac d1
+      sys write; m3; m3s
+      lac licnt
+      jms print
+      lac d1
+      sys write; m4; m4s
+      lac indircnt
+      jms print
+      lac d1
+      sys write; m5; m5s
+      lac blcnt
+      jms print

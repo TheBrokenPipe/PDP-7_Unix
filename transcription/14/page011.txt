@@ -1,0 +1,62 @@
+
+   lacq
+   tad 3b i
+   lmq
+   cla
+   isz 3b
+   jmp 3b i
+t = t+2
+
+dsboard: 0
+   -64
+   dac 9f+t
+   dzm 9f+t+2
+   law board-1
+   dac 8
+   law sbuf-1
+   dac 11
+
+8:
+   lac noblink
+   dac 11 i
+   lac 9f+t+2
+   and o3
+   alss 6
+   dac 9f+t+3
+   alss 1
+   tad 9f+t+3
+   dac 9f+t+3
+   lac 9f+t+2
+   and o14
+   alss 4
+   tad 9f+t+3
+   xor setxv
+   dac 11 i
+   lac 9f+t+2
+   and o74
+   alss 4
+   xor setyv
+   dac 11 i
+   lac 8 i
+   sna
+   jmp 4f
+   sad d1
+   jmp 3f
+   law ex-1
+   jmp 2f
+3: law oh-1
+   jmp 2f
+4: law dot-1
+2: dac 9
+   -12
+   dac 9f+t+1
+1:
+   lac 9 i
+   dac 11 i
+   isz 9f+t+1
+   jmp 1b
+   lac noblink
+   dac 11 i
+   isz 9f+t+2
+   isz 9f+t
+   jmp 8b

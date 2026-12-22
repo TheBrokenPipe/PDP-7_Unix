@@ -1,0 +1,62 @@
+
+1: 0
+
+rqname:
+   y>
+   q>
+   a>
+   s>
+   r>
+nrq = .-rqname
+rqhand:
+   jmp gstart1
+   jmp quit
+   jmp average
+   jmp standings
+   jmp reset
+
+quit:
+   jms messg; <ui>; <t 012; 0
+   sys exit
+
+d1: 1
+o400000: 0400000
+o60: 060
+om60: -060
+dm10: -10
+d4: 4
+o40: 040
+o12: 012
+ch.y: y>
+
+m1: <wr>;<u 077; 040
+m1s = .-m1
+m2: <re>;<ad>;<y 077; 040
+m2s = .-m2
+m3: <na>;<me>;040;<no>;<t 040;<fo>;<un>;<d 012
+    <en>;<te>;<r 077; 040
+m3s = .-m3
+m5: 077040
+m5s = .-m5
+m7: 012;<gu>;<es>;<s 075
+m7s = .-m7
+m8: <av>;<g 075
+m8s = .-m8
+m9: 057
+m9s = .-m9
+m10: 040075; 040
+m10s = .-m10
+moostat: <mo>;<os>;<ta>;<t 040
+
+fi: .=.+1
+fo: .=.+1
+name: .=.+4
+nguess: .=.+1
+nbull: .=.+1
+ncow: .=.+1
+stime: .=.+1
+a1: .=.+1
+a2: .=.+1
+a3: .=.+1
+a4: .=.+1
+g1: .=.+1

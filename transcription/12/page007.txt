@@ -1,0 +1,62 @@
+
+   lac fcplan
+   lmq
+   tad px
+   dac 1f
+   dac 5f
+   lacq
+   tad py
+   dac 3f
+   dac 6f
+   dac 0f
+   lacq
+   tad pw
+   dac 2f
+   dac 7f
+   lacq
+   tad pww
+   dac 4f
+   dac 8f
+
+   fld; 1:..
+   fst; ftmp1
+   fmp; 2:..
+   fst; ftmp2
+   fld; 3:..
+   fmp; 4:..
+   fng
+   fad; ftmp2
+   fst; 5:..
+   fld; 6:..
+   fmp; 7:..
+   fst; ftmp2
+   fld; ftmp1
+   fmp; 8:..
+   fad; ftmp2
+   fst; 0:..
+   jmp updpln i
+
+updacc: 0
+   lac cplan
+   sad par
+   jmp upda2
+   jms absxy
+   fld; absx
+   fad; shipx
+   jmp 1f
+upda2:
+   fld; x
+   fng
+1:
+   fst; absx
+   fmp; absx
+   fst; ftmp1
+   lac cplan
+   sad par
+   jmp 1f
+   fld; absy
+   fad; shipy
+   jmp 2f
+1:
+   fld; y
+   fng

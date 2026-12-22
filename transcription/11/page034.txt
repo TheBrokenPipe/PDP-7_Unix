@@ -1,0 +1,62 @@
+
+fill:
+   dac t1
+   lac space
+   omq
+   dac i 10
+   isz c1
+   nop
+   lac t1
+fill1:
+   lmq
+   lac c1
+   spa
+   jmp 1f
+   lacq
+   jmp i getparm
+1:
+   lac spsp
+   dac i 10
+   isz c1
+   isz c1
+   jmp 1b
+   lacq
+   jmp i getparm
+
+checkdlm:0
+   sad space
+   jmp i checkdlm
+   sad newln
+   jmp i checkdlm
+   sad amper
+   jmp i checkdlm
+   sad semic
+   jmp i checkdlm
+   isz checkdlm
+   jmp i checkdlm
+
+get: 0
+   lac i 8
+   sad slash
+   skp
+   jmp i get
+   lac i 8
+   sad newln
+   skp
+   jmp comerr
+   lacq
+   dac 1f
+   jms rline
+   lac 1f
+   lmq
+   lac space
+   jmp i get
+
+1: 0
+rline:0
+2:
+   law lineb-1
+   dac 15
+   dac 8
+1:
+   jms getcha

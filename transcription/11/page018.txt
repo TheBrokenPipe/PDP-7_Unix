@@ -1,0 +1,62 @@
+
+   dac nc
+   jmp i storechar
+
+getword: 0
+   law word-1
+   dac 8
+   dzm wne
+   dzm wch
+1:
+   lac i 11
+   sad o12
+   jmp i getword
+2:
+   dac i 8
+   lmq
+   jms width
+   cma
+   tad d1
+   tad wne
+   dac wne
+   -1
+   tad wch
+   dac wch
+   lacq
+   sad o40
+   jmp 1b
+   lac word
+   sad o40
+   jmp 1f
+   lac o40
+   dac word
+   lacq
+   jmp 2b
+1:
+   lac i 11
+   sad o12
+   jmp 1f
+   sad o40
+   jmp 1f
+   dac i 8
+   jms width
+   cma
+   tad d1
+   tad wne
+   dac wne
+   -1
+   tad wch
+   dac wch
+   jmp 1b
+1:
+   -1
+   tad 11
+   dac 11
+   isz getword
+   jmp i getword
+
+need: 0
+   lac ls
+   dac 1f
+   lac i need
+   jms laci

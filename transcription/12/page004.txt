@@ -1,0 +1,62 @@
+
+   dzm lanflg
+1:
+   lac i .pbson
+   als 3
+   sma
+   jmp 1f
+   lac dhalt
+   dac bacflg
+   lac goflg
+   sma
+   dzm lanflg
+1:
+   lac i .pbson
+   als 4
+   sma
+   jmp 1f
+   ral
+   spa
+   jmp i contrl
+   dzm 9f+t
+   jmp 2f
+1:
+   ral
+   sma
+   jmp i contrl
+   lac dhalt
+   dac 9f+t
+2:
+   fld; cphi
+   fmp; sdphi
+   lac 9f+t
+   sma
+   fng
+   fst; ftmp1
+   fld; sphi
+   fmp; cdphi
+   fad; ftmp1
+   fst; ftmp2
+   fld; sphi
+   fmp; sdphi
+   lac 9f+t
+   spa
+   fng
+   fst; ftmp1
+   fld; cphi
+   fmp; cdphi
+   fad; ftmp1
+   fst; cphi
+   fld; ftmp2
+   fst; sphi
+   jmp i contrl
+
+t = t+1
+
+shipxy: 0
+   fld; absx
+   fad; x
+   fng
+   fst; shipx
+   fld; absy
+   fad; y

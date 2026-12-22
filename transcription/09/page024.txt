@@ -1,0 +1,62 @@
+
+   sad a1
+   isz nbull
+   sad a2
+   isz ncow
+   sad a3
+   isz ncow
+   sad a4
+   isz ncow
+   lac g2
+   sad a1
+   isz ncow
+   sad a2
+   isz nbull
+   sad a3
+   isz ncow
+   sad a4
+   isz ncow
+   lac g3
+   sad a1
+   isz ncow
+   sad a2
+   isz ncow
+   sad a3
+   isz nbull
+   sad a4
+   isz ncow
+   lac g4
+   sad a1
+   isz ncow
+   sad a2
+   isz ncow
+   sad a3
+   isz ncow
+   sad a4
+   isz nbull
+   lac nbull
+   sad d4
+   jmp gdone
+   jms messg; 040040; 040040; 040040; <bc>; 075; 0
+   lac nbull
+   jms number
+   lac ncow
+   jms number
+   jms newline
+   isz nguess
+   jmp guessloop
+
+gdone:
+   sys time
+   lacq
+   rcr
+   cma
+   tad stime
+   cma
+   spa
+   tad o400000
+   rcr
+   dac stime
+   lac u.ntime
+   tad stime
+   dac u.ntime

@@ -1,0 +1,62 @@
+
+   dsetx 0
+   dsety 20
+namedsp:
+   .=.+10
+   dsetx 400
+   dsety 20
+dssca:
+   .=.+3
+   040040 "scale 0
+   dsetx 127
+   dsety 250
+   vecx 768
+   dsetx 895
+   dsety 255
+   vecy 768
+   dsetx 895
+   dsety 1023
+   vecx m 768
+   dsetx 127
+   dsety 1023
+   vecy m 768
+   dsetx 127
+   dsety 255
+   vecx 768
+   dsetx 511
+   dsety 255
+   vecy 767
+   dsetx 127
+   dsety 639
+   vecx 767
+dspl:
+   0400000
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

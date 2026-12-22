@@ -1,0 +1,62 @@
+
+      040;<la>;<rg>;<e 012
+   m4s = .-m4
+m5:
+      040;<in>;<di>;<r 012
+   m5s = .-m5
+m6:
+      040;<us>;<ed>;012
+   m6s = .-m6
+m7:
+      040;<fr>;<ee>;012
+   m7s = .-m7
+m8:
+      040;<mi>;<ss>;<in>;<g 012
+   m8s = .-m8
+
+usetabp: usetab
+curi: 0
+bit: 0
+blcnt: 0
+indircnt: 0
+icnt: 0
+licnt: 0
+t1: 0
+t2: 0
+t3: 0
+t4: 0
+t5: 0
+t6: 0
+
+iget: 0
+nxfblk: 0
+nfblks: 0
+fblks: 0
+copy: 0
+copyz: 0
+betwen: 0
+dskrd: 0
+free: 0
+
+
+ldskbuf: .=.+64
+linode: .=.+12
+   iflags = linode
+   idskps = iflags+1
+usetab: .=.+500
+prbuf: .=.+6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,62 @@
+
+   lac nrem
+   sna
+   jmp 2f
+   tad dm1
+   dac nrem
+   lac d1
+2:
+   tad ndiv
+   cma
+   dac c
+   lac o40
+2:
+   dac i 9
+   isz c
+   jmp 2b
+2:
+   isz nc
+   lac i 8
+   sad o40
+   skp
+   jmp i fill
+   dac i 9
+   jmp 2b
+
+" more routines
+topbot: 0
+   lac pl
+   sza
+   jmp 1f
+   dzm bl
+   jmp i topbot
+1:
+   -11
+   tad pl
+   spa
+   jmp 1f
+   dac bl
+   cma
+   tad d1
+   tad nl
+   spa
+   jmp i topbot
+   lac bl
+   dac nl
+   jmp i topbot
+1:
+   lac d55
+   dac bl
+   dac nl
+   tad d11
+   dac pl
+   jmp i topbot
+
+undline: 0
+   dac ul
+   law rawchar-1
+   dac 8
+   law tchar-1
+   dac 9
+1:
+   lac i 8

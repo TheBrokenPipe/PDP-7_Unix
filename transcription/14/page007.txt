@@ -1,0 +1,62 @@
+
+   dac maxin
+   isz try
+   jmp try i
+1:
+   lac try
+   dac 10 i
+   lac 8
+   dac 10 i
+   lac 9f+t
+   dac 10 i
+   lac 9f+t+1
+   dac 10 i
+   lac 9f+t+2
+   dac 10 i
+
+" check 2g
+
+   law line-1
+   dac 8
+   -76
+   dac 9f+t
+1:
+   cla
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   xct 8 i
+   sad o2
+   skp
+   jmp 2f
+   -4
+   tad 8
+   dac 9
+   cla
+   xct 9 i
+   sza cla
+   jmp .-2
+   lac 9
+   dac 9f+t+1
+   lac 9f+t+1 i
+   dac 9f+t+1
+   cla
+   xct 9 i
+   sza cla
+   jmp .-2
+   lac 9
+   dac 9f+t+2
+   lac 9f+t+2 i
+   dac 9f+t+2
+
+" recurse
+
+   lac d1
+   dac 9f+t+1 i
+   lac o1000
+   dac 9f+t+2 i
+   jms try; jmp prnt
+   lac d1
+   dac 9f+t+2 i
+   lac o1000
+   dac 9f+t+1 i

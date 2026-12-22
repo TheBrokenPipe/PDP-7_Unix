@@ -1,0 +1,62 @@
+
+   -2
+   tad force
+   dac lforce
+   -1000
+   dac lpri
+   -64
+   dac 9f+t
+   lac boardp
+   dac 9f+t+1
+1:
+   lac 9f+t+1 i
+   sza
+   jmp 3f
+   lac d1
+   dac 9f+t+1 i
+   jms addpri
+   lac force
+   sad lforce
+   jmp 4f
+   lac pri
+   cma
+   tad lpri
+   sma cma
+   jmp 3f-1
+   sza
+   jmp 2f
+   isz prob
+   -1
+   cll; idiv; prob:..
+   lacq
+   lrss 6
+   dac force
+   sys time
+   lacq
+   tad rand
+   cll; mul; 37111
+   lacq
+   dac rand
+   cll; lrs 6
+   cma
+   tad force
+   spa
+   jmp 3f-1
+   jmp 2f+2
+2:
+   lac d1
+   dac prob
+   lac pri
+   dac lpri
+   lac 9f+t+1
+   dac lmov
+   dzm 9f+t+1 i
+3:
+   isz 9f+t+1
+   isz 9f+t
+   jmp 1b
+   lac lmov
+   jms mark; 1
+   jmp heur i
+4:
+   lac 9f+t+1

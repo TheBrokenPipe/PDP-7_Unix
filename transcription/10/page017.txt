@@ -1,0 +1,62 @@
+
+   gsm
+   dac .+3
+   lac 9f+t
+   muls; ..; llss 2
+   cma
+   dac 9f+t+2
+   lac qcos
+   gsm
+   dac .+3
+   lac 9f+t+1
+   muls; ..; llss 2
+   tad 9f+t+2
+   dac qcos
+   lac 9f+t+3
+   dac qsin
+   jmp rotate i
+t = t+4
+
+prad: 02000
+pocketlr: 0
+   lac ball1+sflg
+   sna
+   jmp 2f
+   -1
+   tad prad
+   cma
+   tad bottest
+   tad ball1+y
+   spa
+   jmp 3f
+   lac prad
+   tad toptest
+   tad ball1+y
+   sma
+   jmp 3f
+   -1
+   tad middle
+   cma
+   tad ball1+y
+   sma
+   cma
+   tad prad
+   sma
+   jmp 3f
+2:
+   isz pocketlr
+   jmp pocketlr i
+3:
+   -1
+   dac ball1+sflg
+   jmp pocketlr i
+
+pockettb: 0
+   lac ball1+sflg
+   sna
+   jmp 2f
+   -1
+   tad prad
+   cma
+   tad lefttest
+   tad ball1+x

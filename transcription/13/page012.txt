@@ -1,0 +1,62 @@
+
+  add gbranch
+  dac .+1
+  jmp
+
+gbranch:
+  jmp .+1 i
+  geno
+ gegx
+  geuu
+  gegc
+  gegf
+  gegk
+  gegp
+  gegq
+
+geuu:
+  jms halt
+
+gegx:
+  lac ii i
+  and o417777
+  jms obuild
+  jmp ggoon
+
+gegq:
+  jms advance; jmp ggoon
+  lac env
+  add d.ii
+  dac junk
+  jms aget
+  add junk i
+  dac junk
+  lac junk i
+  dac ii
+  lac env
+  add d.env
+  dac junk
+  lac junk i
+  dac env
+  jmp ginterp
+
+gegp:
+  jms advance; jmp ggoon
+  lac env
+  add d.ii
+  dac junk
+  lac frame i
+  dac env
+  jms aget
+cma
+  add junk i
+  dac ii
+  jmp ginterp
+
+gegk:
+  lac ii i
+  jms aget
+  add kbot
+  dac ii
+  jms s0put; add d.ii
+  lac frame

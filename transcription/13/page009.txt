@@ -1,0 +1,62 @@
+
+rinterp:
+  las   "trace check
+  and d5
+  sna
+  jmp .+3
+  lac bugr
+  jms bug
+
+  lac fflag
+  ral
+  lac ii i
+  and opmask
+  sad l.ra
+  jmp rera
+  sad l.rb
+  jmp rerb
+  szl
+  jmp retreat
+  lrs 14
+  and o17
+  add rbranch
+  dac .+1
+  jmp
+
+rbranch:
+  jmp .+1 i
+  reno
+  rerx
+  rerc
+  regc
+  rerf
+  rerw
+  rera
+  reuu
+  rero
+  rerm
+  rers
+  rerv
+  reuu
+  reuu
+  reuu
+  reuu
+
+reuu:
+  jms halt
+
+rerb:
+  cml
+rera:
+  dzm fflag
+  snl
+  jmp goon
+  jms aget
+  dac ii
+  jmp rinterp
+
+backup:
+  lac jsav
+  dac j
+nuts:
+  law

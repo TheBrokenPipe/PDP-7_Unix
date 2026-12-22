@@ -1,0 +1,62 @@
+
+   dac 0f+2
+   jms messg; 0:0;0;0;0
+   jmp mark i
+t = t+1
+
+try: 0
+
+" check 3g or 3b
+
+   law line-1
+   dac 9
+   -76
+   dac 9f+t+3
+   dzm 9f+t+4
+1:
+   cla
+   xct 9 i
+   xct 9 i
+   xct 9 i
+   xct 9 i
+   sad o3000
+   dac 9f+t+4
+   sad o3
+   skp
+   jmp 2f
+   lac 10
+   dac 12
+   -1
+   dac 12 i
+   -4
+   tad 9
+   dac 9
+   cla
+   xct 9 i
+   sza cla
+   jmp .-2
+   -1
+   tad 9
+   dac 9
+   lac 9 i
+   dac 12 i
+   lac dspflg
+   sza
+   jmp try i
+   jms messg; i>;040;w>;i>;n>;0
+   jmp try i
+2:
+   isz 9f+t+3
+   jmp 1b
+   lac 9f+t+4
+   sna
+   jmp 1f
+   isz try
+   jmp try i
+
+" save
+
+1:
+   isz maxin
+   jmp 1f
+   -1

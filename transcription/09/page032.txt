@@ -1,0 +1,62 @@
+
+   cma
+   tad c2name
+   spa
+   jmp 2f
+   lac c3 i
+   dac c2name
+   lac c3
+   dac c2
+2:
+   law 6
+   tad c3
+   dac c3
+   isz c1
+   jmp 1b
+   lac c2name
+   sad o200000
+   skp
+   jmp 1f
+   lac d2
+   sys close
+   jmp loop
+1:
+
+   lac c2
+   tad d3
+   dac t
+   lac i t
+   sna
+   jmp print
+   isz t
+   lac i t
+   sna
+   jmp print
+   -1
+   tad c2
+   dac 8
+   -4
+   dac c3
+1:
+   lac 8 i
+   lrss 9
+   jms putc
+   llss 9
+   jms putc
+   isz c3
+   jmp 1b
+   lac i t
+   sad d3
+   jmp undef
+   sna
+   jmp 1f
+   law 0162
+   skp
+1:
+   law 0141
+   dac type
+   law 040
+   jms putc
+   isz t
+   lac i t
+   lmq

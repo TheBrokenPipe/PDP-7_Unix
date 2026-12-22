@@ -1,0 +1,62 @@
+
+   dac input
+   lac eibufp
+   dac ital
+   jmp i nextfile
+
+getsc: 0
+lac i getsc
+dac sctalp
+isz getsc
+lac i sctalp
+dac sctal
+add o400000
+dac i sctalp
+ral
+lac i sctal
+szl
+lrss 9
+and o177
+jmp i getsc
+
+putsc: 0
+and o177
+lmq
+lac i putsc
+dac sctalp
+isz putsc
+lac i sctalp
+dac sctal
+add o400000
+dac i sctalp
+sma cla
+jmp 1f
+llss 27
+dac i sctal
+lrss 9
+jmp i putsc
+1:
+lac i sctal
+omq
+dac i sctal
+lacq
+jmp i putsc
+
+" control card decoder
+control: 0
+   law 2f-1
+   dac 8
+   -ncase
+   dac c
+   lac rawchar+1
+   alss 9
+   xor rawchar+2
+1:
+   sad i 8
+   jmp i 8
+   isz 8
+   isz c
+   jmp 1b
+   jmp i control
+2:
+   ncase = 0
