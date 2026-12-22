@@ -15,7 +15,7 @@
    and o17777
    jms betwen; o10000; o17762
       jms error
-   dac .+1
+   dac .+3
    jms copy; inode; ..; 12
    lac d.i
    dac 9 i

@@ -11,7 +11,7 @@ arg3:
    tad d4
    dac larg+2
 dlink:
-   sys link; larg; defdir;0;0
+   sys link; larg: defdir;0;0
    sma
    sys exit
    lac larg

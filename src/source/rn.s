@@ -19,7 +19,7 @@ loop:
    sys unlink; name2: 0
    lac name2
    dac 1f
-   sys rename; name1: 0; 1; 0
+   sys rename; name1: 0; 1: 0
    sma
    jmp loop
    lac name1

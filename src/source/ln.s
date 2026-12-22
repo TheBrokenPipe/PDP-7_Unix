@@ -24,7 +24,7 @@ loop:
    tad d4
    dac name
    dac name1
-   sys link; dirn; 0; name: 0; name1: 0
+   sys link; dirn: 0; name: 0; name1: 0
    sma
    jmp loop
    lac name
@@ -72,7 +72,7 @@ arg3:
    tad d4
    dac larg+2
 dlink:
-   sys link; larg; defdir;0;0
+   sys link; larg: defdir;0;0
    sma
    sys exit
    lac larg
