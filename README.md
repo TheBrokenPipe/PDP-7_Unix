@@ -87,3 +87,153 @@
 - [`ttt1.s`](src/source/ttt1.s)
 - [`ttt2.s`](src/source/ttt2.s)
 - [`un.s`](src/source/un.s)
+
+## Boot
+
+A pre-made disk image [`unix.dsk`](./unix.dsk) can be booted. Refer to the warm boot procedure in [`boot`](./boot/) for booting the disk.
+
+## Filesystem Layout
+
+```
+inode   path                    mode   owner links   size
+---------------------------------------------------------
+4       dd                      drwr-     -1     9     72
+3       dd/system               drwr-     -1     2    408
+1       dd/system/core          -rwrw     -1     1      0
+6       dd/system/ttyin         sr---     -1     1      0
+7       dd/system/keyboard      sr---     -1     1      0
+8       dd/system/pptin         sr-r-     -1     1      0
+11      dd/system/ttyout        s-w--     -1     1      0
+12      dd/system/display       s-w--     -1     1      0
+13      dd/system/pptout        s-w-w     -1     1      0
+17      dd/system/password      -rw--     -1     1     20
+18      dd/system/adm           -rwr-     -1     1    729
+19      dd/system/ald           -rwr-     -1     1    230
+20      dd/system/apr           -rwr-     -1     1    874
+21      dd/system/as            -rwr-     -1     1   1018
+22      dd/system/cas           -rwr-     -1     1   1024
+23      dd/system/cat           -rwr-     -1     1    268
+24      dd/system/check         -rwr-     -1     1    321
+25      dd/system/chmod         -rwr-     -1     1     71
+26      dd/system/chown         -rwr-     -1     1     71
+27      dd/system/chrm          -rwr-     -1     1     46
+28      dd/system/cp            -rwr-     -1     1    105
+29      dd/system/db            -rwr-     -1     1   1170
+30      dd/system/dmabs         -rwr-     -1     1    229
+31      dd/system/ds            -rwr-     -1     1    498
+32      dd/system/dskres        -rwr-     -1     1     92
+33      dd/system/dsksav        -rwr-     -1     1     92
+34      dd/system/dsw           -rwr-     -1     1     41
+35      dd/system/ed            -rwr-     -1     1   1126
+36      dd/system/init          -rwr-     -1     1    300
+37      dd/system/ln            -rwr-     -1     2    113
+38      dd/system/ls            -rwr-     -1     2    313
+39      dd/system/maksys        -rwr-     -1     1     78
+40      dd/system/moo           -rwr-     -1     1    567
+41      dd/system/nm            -rwr-     -1     1    347
+42      dd/system/pd            -rwr-     -1     1     58
+43      dd/system/pool          -rwr-     -1     1    901
+44      dd/system/psych         -rwr-     -1     1   1140
+45      dd/system/rm            -rwr-     -1     1     31
+46      dd/system/rn            -rwr-     -1     1     63
+47      dd/system/roff          -rwr-     -1     1    832
+48      dd/system/salv          -rwr-     -1     1    283
+49      dd/system/sh            -rwr-     -1     1    386
+50      dd/system/st            -rwr-     -1     1   3014
+51      dd/system/stat          -rwr-     -1     1    100
+52      dd/system/tm            -rwr-     -1     1     79
+53      dd/system/trysys        -rwr-     -1     1     40
+54      dd/system/ttt           -rwr-     -1     2   1383
+55      dd/system/un            -rwr-     -1     1     53
+link    dd/system/list          dd/system/ls
+link    dd/system/link          dd/system/ln
+link    dd/system/dt            dd/system/ttt
+56      dd/sys                  drwrw     -1     2    120
+57      dd/sys/maksys.s         -rwrw     -1     1    410
+58      dd/sys/s1.s             -rwrw     -1     1   1236
+59      dd/sys/s2.s             -rwrw     -1     1   1944
+60      dd/sys/s3.s             -rwrw     -1     1   2049
+61      dd/sys/s4.s             -rwrw     -1     1   2002
+62      dd/sys/s5.s             -rwrw     -1     1   1566
+63      dd/sys/s6.s             -rwrw     -1     1   1960
+64      dd/sys/s7.s             -rwrw     -1     1   1832
+65      dd/sys/s8.s             -rwrw     -1     1   1494
+66      dd/sys/s9.s             -rwrw     -1     1    577
+67      dd/sys/snm              -rwrw     -1     1   2404
+68      dd/sys/sop.s            -rwrw     -1     1    645
+69      dd/sys/trysys.s         -rwrw     -1     1    191
+70      dd/char                 drwrw     -1     2     48
+71      dd/char/cas.s           -rwrw     -1     1   2553
+72      dd/char/cc              -rwrw     -1     1    718
+73      dd/char/cl              -rwrw     -1     1    564
+74      dd/char/cs              -rwrw     -1     1    596
+75      dd/source               drwrw     -1     2    520
+76      dd/source/adm.s         -rwrw     -1     1   3666
+77      dd/source/ald.s         -rwrw     -1     1   1337
+78      dd/source/apr.s         -rwrw     -1     1   4009
+79      dd/source/as.s          -rwrw     -1     1   5500
+80      dd/source/bc.s          -rwrw     -1     1   1571
+81      dd/source/bi.s          -rwrw     -1     1   2079
+82      dd/source/bl.s          -rwrw     -1     1   1019
+83      dd/source/cat.s         -rwrw     -1     1    746
+84      dd/source/check.s       -rwrw     -1     1   1731
+85      dd/source/chmod.s       -rwrw     -1     1    393
+86      dd/source/chown.s       -rwrw     -1     1    394
+87      dd/source/chrm.s        -rwrw     -1     1    229
+88      dd/source/cp.s          -rwrw     -1     1    533
+89      dd/source/db.s          -rwrw     -1     1   6718
+90      dd/source/dmabs.s       -rwrw     -1     1   1392
+91      dd/source/ds.s          -rwrw     -1     1   2836
+92      dd/source/dskio.s       -rwrw     -1     1    389
+93      dd/source/dskres.s      -rwrw     -1     1    108
+94      dd/source/dsksav.s      -rwrw     -1     1    108
+95      dd/source/dsw.s         -rwrw     -1     1    195
+96      dd/source/ed1.s         -rwrw     -1     1   4034
+97      dd/source/ed2.s         -rwrw     -1     1   2782
+98      dd/source/fop.s         -rwrw     -1     1   3820
+99      dd/source/ind.b         -rwrw     -1     1    224
+100     dd/source/init.s        -rwrw     -1     1   1583
+101     dd/source/lcase.b       -rwrw     -1     1    185
+102     dd/source/ln.s          -rwrw     -1     1    614
+103     dd/source/ls.s          -rwrw     -1     1   1459
+104     dd/source/moo.s         -rwrw     -1     1   3070
+105     dd/source/nm.s          -rwrw     -1     1   1154
+106     dd/source/op.s          -rwrw     -1     1    611
+107     dd/source/p1.s          -rwrw     -1     1   1378
+108     dd/source/p2.s          -rwrw     -1     1   1366
+109     dd/source/p3.s          -rwrw     -1     1    846
+110     dd/source/p4.s          -rwrw     -1     1   1082
+111     dd/source/p5.s          -rwrw     -1     1   1058
+112     dd/source/pd.s          -rwrw     -1     1    306
+113     dd/source/psych.s       -rwrw     -1     1   1641
+114     dd/source/rm.s          -rwrw     -1     1    158
+115     dd/source/rn.s          -rwrw     -1     1    320
+116     dd/source/roff.s        -rwrw     -1     1   4982
+117     dd/source/salv.s        -rwrw     -1     1   1827
+118     dd/source/sh.s          -rwrw     -1     1   2176
+119     dd/source/st1.s         -rwrw     -1     1   1421
+120     dd/source/st2.s         -rwrw     -1     1   1237
+121     dd/source/st3.s         -rwrw     -1     1   1011
+122     dd/source/st4.s         -rwrw     -1     1   1438
+123     dd/source/st5.s         -rwrw     -1     1    409
+124     dd/source/st6.s         -rwrw     -1     1   1992
+125     dd/source/st7.s         -rwrw     -1     1    996
+126     dd/source/stat.s        -rwrw     -1     1    577
+127     dd/source/t1.s          -rwrw     -1     1    376
+128     dd/source/t2.s          -rwrw     -1     1   2205
+129     dd/source/t3.s          -rwrw     -1     1   1476
+130     dd/source/t4.s          -rwrw     -1     1    666
+131     dd/source/t5.s          -rwrw     -1     1    664
+132     dd/source/t6.s          -rwrw     -1     1    995
+133     dd/source/t7.s          -rwrw     -1     1    661
+134     dd/source/t8.s          -rwrw     -1     1    405
+135     dd/source/tm.s          -rwrw     -1     1    328
+136     dd/source/ttt1.s        -rwrw     -1     1   3805
+137     dd/source/ttt2.s        -rwrw     -1     1   2943
+138     dd/source/un.s          -rwrw     -1     1    235
+139     dd/root                 drw--     -1     2     16
+140     dd/ken                  drw--      0     2     24
+141     dd/ken/moostat          -rwrw      0     1      0
+142     dd/dmr                  drw--      1     2     24
+143     dd/dmr/moostat          -rwrw      1     1      0
+```
