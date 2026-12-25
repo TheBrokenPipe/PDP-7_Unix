@@ -121,3 +121,29 @@ rtop:rstack+rsiz
 owrite:0
 obot:obuf
 osiz=64
+omax:osiz
+ochunk=64
+lochunk:ochunk
+
+jsav:0
+jread:0
+j:0
+jmin:0
+jmax:0
+jsiz = 64
+ljsiz:jsiz
+mjsiz:-jsiz-1
+jbot:jbuf
+
+ksiz = 200
+kmax:ksiz
+kbot:ktab
+
+equtab:.=.+equsiz
+rstack:.=.+rsiz
+.=.+8   "overflow protection
+obuf:.=.+osiz+ochunk+ochunk
+sbbuf:.=.+sbsiz
+jbuf:.=.+jsiz+1
+symtab:.=.+symsiz
+ktab:.=.+ksiz

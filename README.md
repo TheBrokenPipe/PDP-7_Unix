@@ -2,6 +2,8 @@
 
 ## Files
 
+The source files were printed in 3 batches:
+
 ### System (Kernel)
 - [`s1.s`](src/sys/s1.s)
 - [`s2.s`](src/sys/s2.s)
@@ -87,6 +89,68 @@
 - [`ttt1.s`](src/source/ttt1.s)
 - [`ttt2.s`](src/source/ttt2.s)
 - [`un.s`](src/source/un.s)
+
+The third batch, the UNIX programs, were bound in two notebooks, sections
+and their files are listed below (note some sections are empty, suggesting
+that those pages were removed):
+
+### Unix Book I
+
+| Section | Files |
+| --- |--- |
+| 1 | [`adm.s`](src/source/adm.s) |
+| 2 | [`ald.s`](src/source/ald.s) |
+| 3 | [`apr.s`](src/source/apr.s) |
+| 4 | [`as.s`](src/source/as.s) |
+| 5 |  |
+| 6 | [`bl.s`](src/source/bl.s) [`bc.s`](src/source/bc.s) [`bi.s`](src/source/bi.s) |
+| 7 | [`cat.s`](src/source/cat.s) |
+| 8 | [`check.s`](src/source/check.s) |
+| 9 | [`chown.s`](src/source/chown.s) |
+| 10 | [`chmod.s`](src/source/chmod.s) |
+| 11 | [`cp.s`](src/source/cp.s) |
+| 12 | [`chrm.s`](src/source/chrm.s) |
+| 13 | [`db.s`](src/source/db.s) |
+| 14 | [`dmabs.s`](src/source/dmabs.s) |
+| 15 |  |
+| 16 | [`ds.s`](src/source/ds.s) |
+| 17 | [`dsksav.s`](src/source/dsksav.s) [`dskres.s`](src/source/dskres.s) [`dskio.s`](src/source/dskio.s) |
+| 18 | [`dsw.s`](src/source/dsw.s) |
+| 19 | [`init.s`](src/source/init.s) |
+| 20 | [`ind.b`](src/source/ind.b) |
+| 21 | [`lcase.b`](src/source/lcase.b) |
+| 22 |  |
+| 23 |  |
+| (blanks) next - loose | [`ed1.s`](src/source/ed1.s) [`ed2.s`](src/source/ed2.s) |
+
+### Unix Book II
+
+| Section | Files |
+| --- |--- |
+| 1 | [`fop.s`](src/source/fop.s) |
+| 2 | [`ln.s`](src/source/ln.s) |
+| 3 | [`ls.s`](src/source/ls.s) |
+| 4 | [`moo.s`](src/source/moo.s) |
+| 5 | [`nm.s`](src/source/nm.s) |
+| 6 |  |
+| 7 | [`op.s`](src/source/op.s) |
+| 8 | [`p1.s`](src/source/p1.s) [`p2.s`](src/source/p2.s) [`p3.s`](src/source/p3.s) [`p4.s`](src/source/p4.s) [`p5.s`](src/source/p5.s) |
+| 9 | [`pd.s`](src/source/pd.s) |
+| 10 | [`psych.s`](src/source/psych.s) |
+| 11 | [`rm.s`](src/source/rm.s) |
+| 12 | [`rn.s`](src/source/rn.s) |
+| 13 | [`roff.s`](src/source/roff.s) |
+| 14 | [`salv.s`](src/source/salv.s) |
+| 15 | [`sh.s`](src/source/sh.s) |
+| 16 |  |
+| 17 | [`st1.s`](src/source/st1.s) [`st2.s`](src/source/st2.s) [`st3.s`](src/source/st3.s) [`st4.s`](src/source/st4.s) [`st5.s`](src/source/st5.s) [`st6.s`](src/source/st6.s) [`st7.s`](src/source/st7.s) |
+| 18 | [`stat.s`](src/source/stat.s) |
+| 19 | [`tm.s`](src/source/tm.s) |
+| 20 | [`t1.s`](src/source/t1.s) [`t2.s`](src/source/t2.s) [`t3.s`](src/source/t3.s) [`t4.s`](src/source/t4.s) [`t5.s`](src/source/t5.s) [`t6.s`](src/source/t6.s) [`t7.s`](src/source/t7.s) [`t8.s`](src/source/t8.s) |
+| 21 |  |
+| 22 | [`ttt1.s`](src/source/ttt1.s) [`ttt2.s`](src/source/ttt2.s) |
+| 23 | [`un.s`](src/source/un.s) |
+
 
 ## Boot
 
@@ -225,7 +289,7 @@ link    dd/system/dt            dd/system/ttt
 130     dd/source/t4.s          -rwrw     -1     1    666
 131     dd/source/t5.s          -rwrw     -1     1    664
 132     dd/source/t6.s          -rwrw     -1     1    995
-133     dd/source/t7.s          -rwrw     -1     1    661
+133     dd/source/t7.s          -rwrw     -1     1    812
 134     dd/source/t8.s          -rwrw     -1     1    405
 135     dd/source/tm.s          -rwrw     -1     1    328
 136     dd/source/ttt1.s        -rwrw     -1     1   3805
