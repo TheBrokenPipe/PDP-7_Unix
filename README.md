@@ -287,7 +287,7 @@ link    dd/system/dt            dd/system/ttt
 120     dd/source/sh.s          -rwrw     -1     1   2176
 121     dd/source/st1.s         -rwrw     -1     1   1421
 122     dd/source/st2.s         -rwrw     -1     1   1237
-123     dd/source/st3.s         -rwrw     -1     1   1011
+123     dd/source/st3.s         -rwrw     -1     1   1012
 124     dd/source/st4.s         -rwrw     -1     1   1438
 125     dd/source/st5.s         -rwrw     -1     1    409
 126     dd/source/st6.s         -rwrw     -1     1   1992

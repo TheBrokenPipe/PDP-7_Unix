@@ -182,4 +182,4 @@ fldins:
    dzm absy+2
    jmp i absxy
 
-t = t+1
+   t = t+1
